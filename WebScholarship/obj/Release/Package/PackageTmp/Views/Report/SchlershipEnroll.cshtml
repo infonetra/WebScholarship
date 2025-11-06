@@ -1,0 +1,83 @@
+﻿@model IEnumerable<WebScholarship.MST_scholarshipsEnroll>
+@{
+    ViewBag.Title = "SchlershipEnroll";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int i = 0;
+}
+
+
+<div class="pagetitle">
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item active">Enroll</li>
+        </ol>
+    </nav>
+</div>
+<section class="section renderb">
+    <div class="row">
+        <div class="col-12">
+            <div class="card recent-sales overflow-auto">
+                <div class="filter" style="right:23px;">
+                    @*<button type="button" class="btn btn-primary"><i class="bi bi-star me-1"></i> With Text</button>*@
+                    @if (Session["userrole"].ToString() == "1")
+                    {
+                        <a class="btn btn-primary" href="@Url.Action("EnrollForm", "Report")"><i class="bi bi-person-plus"></i>Enroll</a>
+                        <a class="btn btn-danger" href="@Url.Action("Dashboard","Dashboard")">Cancel</a>
+                    }
+
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Enroll List</h5>
+
+                    <table class="table display nowrap" id="example" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th scope="col">S.No</th>
+                                <th scope="col">Scholership</th>
+                                <th scope="col">Year</th>
+                                <th scope="col">Student Name</th>
+                                <th scope="col">College Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">MobileNo</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                i = i + 1;
+                                <tr>
+                                    <th scope="row"><a href="#">@i</a></th>
+                                    <td>@item.MST_scholarships.scholarship</td>
+                                    <td>@item.MST_scholarships.Year</td>
+                                    <td>@item.Student.Name</td>
+                                    <td>@item.Student.MST_Collage.CollageName</td>
+                                    <td>@item.Student.Email</td>
+                                    <td>@item.Student.Mobile</td>
+                                    <td><span class="badge bg-@(item.IsActive==true?"success":"danger")">@(item.IsActive==true? "Active" : "De-Active")</span></td>
+                                    <td>
+                                        <div class="filter">
+                                            <a class="icon" href="#" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-three-dots"></i></a>
+                                            <ul class="dropdown-menu" style="">
+                                                <li><a class="dropdown-item" href="@Url.Action("EnrollEdit", "Report", new {id=@item.ID})">Edit</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_Alerts")
+
+

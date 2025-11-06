@@ -1,0 +1,116 @@
+﻿@model WebScholarship.Student
+@{
+    ViewBag.Title = "EditRegistration";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="section">
+    <div class="row">
+
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Registration Form </h5>
+                    <!-- Custom Styled Validation -->
+                    @using (Html.BeginForm("EditRegistration", "College", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                    {
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Full Name <span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.Name, new { @class = "form-control", placeholder = "Enter Name", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Mobile Number<span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.Mobile, new { @class = "form-control", placeholder = "Enter Mobile", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Email<span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.Email, new { @class = "form-control", placeholder = "Enter Email", @required = "required" })
+                        </div>                      
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">State<span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.MST_State.ID, ViewBag.State as List<SelectListItem>, "Select State", new { @class = "form-control select2", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">District<span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.MST_District.ID, ViewBag.District as List<SelectListItem>, "Select District", new { @class = "form-control select2", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">City<span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.MST_City.ID, ViewBag.City as List<SelectListItem>, "Select City", new { @class = "form-control select2", @required = "required" })
+                        </div>
+                        <div class="col-md-8">
+                            <label for="validationCustom01" class="form-label">Postal Address<span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.Address, new { @class = "form-control", placeholder = "Enter Address", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Pincode<span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.Pincode, new { @class = "form-control", placeholder = "Pincode", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Annual Family Income<span style="color:red;">*</span></label>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text">INR</span>
+                                @Html.TextBoxFor(x => x.AnnualFamilyIncome, new { @class = "form-control", placeholder = "Annual Income", @required = "required" })
+                                <span class="input-group-text">Annual</span>
+                            </div>
+
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Preferred Language<span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.MST_Language.ID, ViewBag.Language as List<SelectListItem>, "Select Language", new { @class = "form-control select2", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Religon<span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.MST_Religion.ID, ViewBag.Religion as List<SelectListItem>, "Select Religion", new { @class = "form-control select2", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Gender<span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.Gender, new List<SelectListItem>
+                         {
+                            new SelectListItem{Text="Male",Value="Male",Selected=true},
+                            new SelectListItem{Text="Female",Value="Female"}
+                         }, new { @class = "form-select", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">DOB<span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.DOB, new { @class = "form-control", @required = "required", @type = "date" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Aadhaar Number<span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.AadharNo, new { @class = "form-control", placeholder = "Enter Aadhar", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Pan Card<span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.PanNo, new { @class = "form-control", placeholder = "Enter Pan No", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationDefault04" class="form-label">Approve <span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.IsApprove, new List<SelectListItem>
+                        {
+                           new SelectListItem{Text="Yes",Value="true",Selected=true},
+                           new SelectListItem{Text="No",Value="false"}
+                        }, new { @id = "IsActive", @class = "form-select", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationDefault04" class="form-label">Status <span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.IsActive, new List<SelectListItem>
+                        {
+                           new SelectListItem{Text="Active",Value="true",Selected=true},
+                           new SelectListItem{Text="DeActive",Value="false"}
+                        }, new { @id = "IsActive", @class = "form-select", @required = "required" })
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-primary" type="submit">Update</button>
+                            <a class="btn btn-danger" href="@Url.Action("Dashboard","College")">Cancel</a>
+                        </div>
+                    }
+                    <!-- End Custom Styled Validation -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+

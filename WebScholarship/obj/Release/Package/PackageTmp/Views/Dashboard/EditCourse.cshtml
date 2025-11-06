@@ -1,0 +1,46 @@
+﻿@model WebScholarship.MST_Course
+@{
+    ViewBag.Title = "EditCourse";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="section">
+    <div class="row">
+
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Course</h5>
+                    <!-- Custom Styled Validation -->
+                    @using (Html.BeginForm("EditCourse", "Dashboard", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                    {
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Name <span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.Course, new { @class = "form-control", placeholder = "Search", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationDefault04" class="form-label">Status <span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.IsActive, new List<SelectListItem>
+                        {
+                           new SelectListItem{Text="Active",Value="true",Selected=true},
+                           new SelectListItem{Text="DeActive",Value="false"}
+                        }, new { @id = "IsActive", @class = "form-select", @required = "required" })
+                        </div>
+                        @Html.HiddenFor(a => a.ID)
+                        @Html.HiddenFor(a => a.CreatedDate)
+                        @Html.HiddenFor(a => a.CreatedBy)
+                        <div class="col-12">
+                            <button class="btn btn-primary" type="submit">Update</button>
+                            <a class="btn btn-danger" href="@Url.Action("Dashboard","Admin")">Cancel</a>
+                        </div>
+                    }
+                    <!-- End Custom Styled Validation -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+

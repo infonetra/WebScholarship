@@ -1,0 +1,60 @@
+﻿@model IEnumerable<WebScholarship.MST_Course>
+@{
+    ViewBag.Title = "CourseMaster";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int i = 0;
+}
+
+<div class="pagetitle">
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Masters</a></li>
+            <li class="breadcrumb-item active">Course</li>
+        </ol>
+    </nav>
+</div>
+<section class="section dashboard">
+    <div class="row">
+        <div class="col-12">
+            <div class="card recent-sales overflow-auto">
+                <div class="filter" style="right:23px;">
+                    @*<button type="button" class="btn btn-primary"><i class="bi bi-star me-1"></i> With Text</button>*@
+                    <a class="btn btn-primary" href="@Url.Action("AddCourse", "Dashboard")"><i class="bi bi-person-plus"></i>Add</a>
+                    <a class="btn btn-danger" href="@Url.Action("Dashboard","Dashboard")">Cancel</a>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Course Master</h5>
+
+                    <table class="table  datatable">
+                        <thead>
+                            <tr>
+                                <th scope="col">S.No</th>
+                                <th scope="col">Course Name</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                i = i + 1;
+                                <tr>
+                                    <th scope="row"><a href="#">@i</a></th>
+                                    <td>@item.Course</td>
+                                    <td><span class="badge bg-@(item.IsActive==true?"success":"danger")">@(item.IsActive==true? "Active" : "De-Active")</span></td>
+                                    <td><a href="@Url.Action("EditCourse", "Dashboard", new {id=@item.ID})"><i class="bi bi-pencil"></i></a></td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_Alerts")
+

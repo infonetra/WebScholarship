@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1da3753c477440a6b77a20d4c8143ea0" Name="Diagram1" ZoomLevel="47">
+        <EntityTypeShape EntityType="hgscholarshipModel.FAQ" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_City" Width="1.5" PointX="5.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Course" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_District" Width="1.5" PointX="3" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Family" Width="1.5" PointX="12.75" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Language" Width="1.5" PointX="5.25" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Occupation" Width="1.5" PointX="10.5" PointY="14.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Query" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Religion" Width="1.5" PointX="5.25" PointY="18.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Role" Width="1.5" PointX="14.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_scholarshipsEnroll" Width="1.5" PointX="9.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_State" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Status" Width="1.5" PointX="5.25" PointY="21.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_User" Width="1.5" PointX="17" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_City_MST_District" ManuallyRouted="false" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_City_MST_State" ManuallyRouted="false" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_District_MST_State" ManuallyRouted="false" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_Family_MST_Occupation" ManuallyRouted="false" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_User_MST_Role" ManuallyRouted="false" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_scholarshipsEnroll_MST_Status" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_StudentLogin" Width="1.5" PointX="5.625" PointY="25.875" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Collage" Width="1.5" PointX="2.375" PointY="17.875" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_StudentLogin_MST_Collage" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_scholarshipsTransation" Width="1.5" PointX="12" PointY="5.125" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_scholarshipsTransation_MST_scholarshipsEnroll" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_UserQuery" Width="1.5" PointX="7" PointY="0.75" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_UserQuery_MST_Query" />
+        <EntityTypeShape EntityType="hgscholarshipModel.document" Width="1.5" PointX="9.75" PointY="18" />
+        <EntityTypeShape EntityType="hgscholarshipModel.documentType" Width="1.5" PointX="7.5" PointY="22.25" />
+        <AssociationConnector Association="hgscholarshipModel.FK_document_documentType" />
+        <EntityTypeShape EntityType="hgscholarshipModel.BankDetail" Width="1.5" PointX="9.75" PointY="21.75" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_Education" Width="1.5" PointX="15.75" PointY="8.5" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_Education_MST_Course" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_Education_MST_Course1" />
+        <EntityTypeShape EntityType="hgscholarshipModel.MST_scholarships" Width="1.5" PointX="3.375" PointY="5" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_scholarshipsEnroll_MST_scholarships" />
+        <EntityTypeShape EntityType="hgscholarshipModel.Student" Width="1.5" PointX="7.5" PointY="8.5" />
+        <AssociationConnector Association="hgscholarshipModel.FK_BankDetail_Student" />
+        <AssociationConnector Association="hgscholarshipModel.FK_document_Student" />
+        <AssociationConnector Association="hgscholarshipModel.FK_Student_MST_City" />
+        <AssociationConnector Association="hgscholarshipModel.FK_Student_MST_Collage" />
+        <AssociationConnector Association="hgscholarshipModel.FK_Student_MST_District" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_Education_Student" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_Family_Student" />
+        <AssociationConnector Association="hgscholarshipModel.FK_Student_MST_Language" />
+        <AssociationConnector Association="hgscholarshipModel.FK_Student_MST_Religion" />
+        <AssociationConnector Association="hgscholarshipModel.FK_MST_scholarshipsEnroll_Student" />
+        <AssociationConnector Association="hgscholarshipModel.FK_Student_MST_State" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

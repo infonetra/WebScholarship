@@ -1,0 +1,17 @@
+﻿@using (Html.BeginForm("DocumentUpdate", "Student", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+{   
+    <div class="row">
+        <input type="hidden" name="sid" id="sid" value="@Model.ID" />
+        <div class="col-md-4">
+            <label for="validationCustom01" class="form-label">Document Type<span style="color:red;">*</span></label>
+            @Html.DropDownList("document_t", ViewBag.documenttype as List<SelectListItem>, "Select Doc. Type", new { @class = "form-control select2", @required = "required", @id = "documentid" })
+        </div>
+        <div class="col-md-4">
+            <label for="validationCustom01" class="form-label">Upload File<span style="color:red;">*</span></label>
+            <input type="file" id="docfile" name="docfile" class="form-control" />
+        </div>
+        <div class="col-md-4" style="padding-top: 30px; padding-bottom:7px;">
+            <input type="button" value="Submit" class="btn btn-primary" />
+        </div>
+    </div>
+}

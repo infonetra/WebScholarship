@@ -1,0 +1,54 @@
+﻿@model IEnumerable<WebScholarship.MST_Family>
+@{
+    ViewBag.Title = "FamilyVerification";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int i = 0;
+}
+
+<section class="section renderb">
+    <div class="row">
+        <div class="col-12">
+            <div class="card recent-sales overflow-auto">
+                <div class="filter" style="right:23px;">
+                    @*<button type="button" class="btn btn-primary"><i class="bi bi-star me-1"></i> With Text</button>*@
+                    <a class="btn btn-danger" href="@Url.Action("StudentList","Report")">Cancel</a>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Family List</h5>
+
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th scope="col">S.No</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Relation</th>
+                                <th scope="col">Occupation</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Mobile</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                i = i + 1;
+                                <tr>
+                                    <th scope="row"><a href="#">@i</a></th>
+                                    <td>@item.Name</td>
+                                    <td>@item.Relation</td>
+                                    <td>@item.MST_Occupation.Occupation</td>
+                                    <td>@item.Email</td>
+                                    <td>@item.MobileNo</td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+

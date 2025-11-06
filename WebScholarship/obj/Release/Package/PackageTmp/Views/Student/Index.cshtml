@@ -1,0 +1,1028 @@
+﻿@model WebScholarship.Student
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@*<body style="background-image:url(../../Content/foundation/images/demo-elearning-hero-bg.jpg)">
+        <div class="background-position-center-top h-100 w-100 position-absolute left-0px top-0" style="background-image: url(../../Content/foundation/images/vertical-line-bg-small.svg)"></div>
+
+
+    </body>*@
+@*<link href="~/Content/foundation/css/style.min.css" rel="stylesheet" />*@
+<link href="~/Content/foundation/css/icon.min.css" rel="stylesheet" />
+
+
+<style>
+    .profile-status {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: flex-end;
+    }
+
+        .profile-status li {
+            font-size: 14px;
+            color: #fff;
+            line-height: 28px;
+        }
+
+
+    ul.side-tab li.active a {
+        background-color: #191351;
+        color: #fff;
+    }
+
+    ul.side-tab li a:hover {
+        background-color: #191351;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    ul.side-tab li a {
+        border: solid 1px #191351;
+        display: block;
+        padding: 10px 15px;
+        margin: 0;
+        color: #191351;
+        font-weight: bold;
+    }
+
+    ul li {
+        list-style: none;
+    }
+
+    .profile-status li b {
+        font-size: 20px;
+        color: #fff;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: normal;
+        margin: 0 0 15px 0;
+        display: block;
+    }
+
+    .profile-status li i.fa-sharp.fa-solid.fa-circle-exclamation {
+        color: red;
+    }
+
+    .profile-status li i.fa-duotone.fa-solid.fa-check {
+        color: green;
+    }
+
+    .profile-status li i {
+        margin: 0 10px 0 0;
+    }
+
+    .fa-solid, .fas {
+        font-weight: 900;
+    }
+
+    .fa-classic, .fa-regular, .fa-solid, .far, .fas {
+        font-family: "Font Awesome 6 Free";
+    }
+
+    .fa, .fa-brands, .fa-classic, .fa-regular, .fa-sharp, .fa-solid, .fab, .far, .fas {
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-font-smoothing: antialiased;
+        display: var(--fa-display, inline-block);
+        font-style: normal;
+        font-variant: normal;
+        line-height: 1;
+        text-rendering: auto;
+    }
+
+    .profile-status span {
+        background-color: #c34a4a;
+        height: 8px;
+        display: flex;
+    }
+
+        .profile-status span i {
+            background-color: #c8a568;
+        }
+
+    .profile-status p {
+        text-align: center;
+        color: #2253ce;
+        margin: 10px 0 0 0;
+    }
+</style>
+
+
+<style>
+
+    .container {
+        width: 100%;
+    }
+
+    .progressbar {
+        counter-reset: step;
+    }
+
+        .progressbar li {
+            list-style: none;
+            display: inline-block;
+            width: 23.33%;
+            position: relative;
+            text-align: center;
+            cursor: pointer;
+        }
+
+            .progressbar li:before {
+                content: counter(step);
+                counter-increment: step;
+                width: 30px;
+                height: 30px;
+                line-height: 30px;
+                border: 1px solid #ddd;
+                border-radius: 100%;
+                display: block;
+                text-align: center;
+                margin: 0 auto 10px auto;
+                background-color: #fff;
+            }
+
+            .progressbar li:after {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 1px;
+                background-color: #ddd;
+                top: 15px;
+                left: -50%;
+                z-index: -1;
+            }
+
+            .progressbar li:first-child:after {
+                content: none;
+            }
+
+            .progressbar li.active {
+                color: #0d6efd;
+            }
+
+                .progressbar li.active:before {
+                    border-color: #0d6efd;
+                }
+
+                .progressbar li.active + li:after {
+                    background-color: #0d6efd;
+                }
+</style>
+
+
+
+
+
+<section class="section profile">
+    <div class="row">
+        @*<div class="col-xl-12">
+                <div class="container">
+                    <ul class="progressbar">
+                        <li class="active">Registration</li>
+                        <li class="active">In Review</li>
+                        <li>Physical Verify</li>
+                        <li>Bank Verify</li>
+                    </ul>
+                </div>
+            </div>*@
+        <div class="col-xl-3">
+
+            <div class="card">
+                <div class="card-body profile-card pt-4 d-flex flex-column align-items-center">
+                    <p style="text-align:center;">
+                        <b>Application Status </b><br />
+
+                        @if (Model.IsRegistration == true && Model.IsEducation == true && ViewBag.f > 0 && Model.IsBank == true && ViewBag.d > 0)
+                        {
+                            <span style="color:dodgerblue">
+                                Under Review
+                            </span>
+                        }
+                        else if (Model.IsApprove == true)
+                        {
+                            <span style="color:seagreen">
+                             Profile Approve
+                            </span>
+                        }
+                        else
+                        {
+                            <span style="color:indianred">
+                                Registartion Pending
+                            </span>
+                        }
+
+
+                    </p>
+                    <img src="~/Content/foundation/images/profile.png" alt="Profile" class="rounded-circle">
+                    <h2>@Model.Name</h2>
+                    <h3>@Model.MST_Collage.CollageName  </h3>
+                    <div class="profile-status">
+                        <span><i style="width: @(ViewBag.p)%;"></i></span>
+                        <p>@ViewBag.p % Profile Completed</p>
+                    </div>
+                    <p style="text-align:center;">Application No <br /> <span style="color:green;"><u>@Model.ApplicationID</u></span></p>
+                </div>
+            </div>
+
+            <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                <button style="margin-bottom: 6px" class="active btn btn-outline-primary" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true"><i class="bi bi-star me-1"></i>Home</button>
+                <button style="margin-bottom: 6px" class="btn btn-outline-primary" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false" tabindex="-1">Profile</button>
+                @*<button style="margin-bottom: 6px" class="btn btn-outline-primary" id="v-pills-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages" aria-selected="false" tabindex="-1">Messages</button>*@
+            </div>
+        </div>
+
+        <div class="col-xl-9">
+
+            <div class="card">
+                <div class="card-body pt-3">
+                    <!-- Bordered Tabs -->
+                    <!-- End Bordered Tabs -->
+
+
+                    <div class="tab-content" id="v-pills-tabContent">
+                        <div class="tab-pane fade active show" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab" style="background-image:url(../../Content/foundation/images/demo-elearning-hero-bg.jpg); margin-top:inherit;">
+                            <div class="background-position-center-top h-100 w-100 position-absolute left-0px top-0" style="background-image: url('../../Content/foundation/images/vertical-line-bg-small-light-gray.svg')"></div>
+                            <div class="profile-status">
+                                <ul>
+                                    <li><b>Improve your Profile</b></li>
+                                    <li><i class="@(Model.IsRegistration==true?"fa-duotone fa-solid fa-check":"fa-sharp fa-solid fa-circle-exclamation")"></i>Complete Your Personal Info</li>
+                                    <li><i class="@(Model.IsEducation==true?"fa-duotone fa-solid fa-check":"fa-sharp fa-solid fa-circle-exclamation")"></i>Add Education Info</li>
+                                    <li><i class="@(ViewBag.f>0?"fa-duotone fa-solid fa-check":"fa-sharp fa-solid fa-circle-exclamation")"></i>Add Family Info</li>
+                                    <li><i class="@(Model.IsBank==true?"fa-duotone fa-solid fa-check":"fa-sharp fa-solid fa-circle-exclamation")"></i>Add Bank Detail</li>
+                                    <li><i class="@(ViewBag.d>0?"fa-duotone fa-solid fa-check":"fa-sharp fa-solid fa-circle-exclamation")"></i>Add Document Detail</li>
+                                </ul>
+
+                                <ul>
+                                    <li><b>Advantages of completing your profile information</b></li>
+                                    <li><i class="fa-duotone fa-solid fa-check"></i> Add Your Personal Info - Add 50% Complete</li>
+                                    <li><i class="fa-duotone fa-solid fa-check"></i>Improve chances of finding eligible scholarships of your interest</li>
+                                    <li><i class="fa-duotone fa-solid fa-check"></i>Apply to Scholarship Schemes of your choice</li>
+                                    <li><i class="fa-duotone fa-solid fa-check"></i>Better support services during your application process</li>
+                                    <li><i class="fa-duotone fa-solid fa-check"></i>Get alerts on new scholarship schemes as and when they are available</li>
+                                    <li><i class="fa-duotone fa-solid fa-check"></i>Early resolution of your enquiries on scholarship schemes of your interest</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
+                            <p style="color:darkred;">Save & Next Please complete all (*) mandatory fields marked in red before going to next step.</p>
+
+
+
+                            <ul class="nav nav-tabs nav-tabs-bordered" role="tablist">
+
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-edit" aria-selected="true" role="tab">Edit Profile</button>
+                                </li>
+
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-eduction" aria-selected="false" tabindex="-1" role="tab">Educational Detail</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-Family" aria-selected="false" tabindex="-1" role="tab">Family Detail</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-Bankdetail" aria-selected="false" tabindex="-1" role="tab">Bank Detail</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-docdetail" aria-selected="false" tabindex="-1" role="tab">Document</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password" aria-selected="false" tabindex="-1" role="tab">Change Password</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content pt-2">
+
+
+                                <div class="tab-pane fade profile-edit pt-3 active show" id="profile-edit" role="tabpanel">
+
+                                    <!-- Profile Edit Form -->
+                                    @using (Html.BeginForm("Registration", "Student", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                                    {
+                                        @Html.HiddenFor(a => a.Collage)
+                                        @Html.HiddenFor(a => a.ID)
+                                        @Html.HiddenFor(a => a.CreatedBy)
+                                        @Html.HiddenFor(a => a.CreatedDate)
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">StudentID <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.StudentID, new { @class = "form-control", placeholder = "Enter ID", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Full Name <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.Name, new { @class = "form-control", placeholder = "Enter Name", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="mobile" class="col-md-4 col-lg-3 col-form-label">Mobile <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.Mobile, new { @class = "form-control", placeholder = "Enter Mobile", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="email" class="col-md-4 col-lg-3 col-form-label">Email <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.Email, new { @class = "form-control", placeholder = "Enter Email", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="state" class="col-md-4 col-lg-3 col-form-label">State <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(x => x.MST_State.ID, ViewBag.State as List<SelectListItem>, "Select State", new { @class = "form-control select2", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="District" class="col-md-4 col-lg-3 col-form-label">District <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(x => x.MST_District.ID, ViewBag.District as List<SelectListItem>, "Select District", new { @class = "form-control select2", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="City" class="col-md-4 col-lg-3 col-form-label">City <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(x => x.MST_City.ID, ViewBag.City as List<SelectListItem>, "Select City", new { @class = "form-control select2", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="address" class="col-md-4 col-lg-3 col-form-label">Address <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextAreaFor(x => x.Address, new { @class = "form-control", placeholder = "Enter Address", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="Pincode" class="col-md-4 col-lg-3 col-form-label">Pincode <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.Pincode, new { @class = "form-control", placeholder = "Pincode", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="AnnualFamilyIncome" class="col-md-4 col-lg-3 col-form-label">Annual Income <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.AnnualFamilyIncome, new { @class = "form-control", placeholder = "Annual Income", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="Language" class="col-md-4 col-lg-3 col-form-label">Language <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(x => x.MST_Language.ID, ViewBag.Language as List<SelectListItem>, "Select Language", new { @class = "form-control select2", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="Religion" class="col-md-4 col-lg-3 col-form-label">Religion <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(x => x.MST_Religion.ID, ViewBag.Religion as List<SelectListItem>, "Select Religion", new { @class = "form-control select2", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="Gender" class="col-md-4 col-lg-3 col-form-label">Gender <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(x => x.Gender, new List<SelectListItem>
+                                                 {
+                                                    new SelectListItem{Text="Male",Value="Male",Selected=true},
+                                                    new SelectListItem{Text="Female",Value="Female"}
+                                                 }, new { @class = "form-select", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="DOB" class="col-md-4 col-lg-3 col-form-label">DOB <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.DOB, "{0:dd-MM-yyyy}", new { @class = "form-control datepicker", @required = "required", @type = "datetime",@placeholder = "DD-MM-YYYY" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="AadharNo" class="col-md-4 col-lg-3 col-form-label">Aadhar No <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.AadharNo, new { @class = "form-control", placeholder = "Enter Aadhar", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="PanNo" class="col-md-4 col-lg-3 col-form-label">Pan No <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.PanNo, new { @class = "form-control", placeholder = "Enter Pan No", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <button style="float:right;" type="submit" class="btn btn-danger">Save & Next</button>
+                                        </div>
+                                    }<!-- End Profile Edit Form -->
+
+                                </div>
+
+                                <div class="tab-pane fade pt-3" id="profile-eduction" role="tabpanel">
+                                    @using (Html.BeginForm("education", "Student", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                                    {
+                                        @Html.HiddenFor(a => a.ID)
+                                        <h5 class="card-title">Present Academic Record</h5>
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">College/School Name <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.Collage_SchoolName_P, new { @class = "form-control", placeholder = "Enter Name", @required = "required", @readonly = true })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Class <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(a => a.Class_P, new List<SelectListItem>
+                                        {
+                                          new SelectListItem{Text="Class 11",Value="Class 11"},
+                                          new SelectListItem{Text="Class 12",Value="Class 12"},
+                                          new SelectListItem{Text="Polytechnic/Diploma",Value="Polytechnic/Diploma"},
+                                          new SelectListItem{Text="Graduation",Value="Graduation"},
+                                          new SelectListItem{Text="Post Graduation",Value="Post Graduation"},
+                                          new SelectListItem{Text="PhD",Value="PhD"},
+                                          new SelectListItem{Text="Post Doctoraln",Value="Post Doctoral"}
+                                        }, new { @class = "form-select", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Course <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(a => a.Course_P, ViewBag.course as List<SelectListItem>, "Select Course", new { @class = "form-control select2", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Year of Study <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(a => a.StudyYear, new List<SelectListItem>
+                                         {
+                                           new SelectListItem{Text="2012",Value="2012"},
+                                           new SelectListItem{Text="2013",Value="2013"},
+                                           new SelectListItem{Text="2014",Value="2014"},
+                                           new SelectListItem{Text="2015",Value="2015"},
+                                           new SelectListItem{Text="2016",Value="2016"},
+                                           new SelectListItem{Text="2017",Value="2017"},
+                                           new SelectListItem{Text="2018",Value="2018"},
+                                           new SelectListItem{Text="2019",Value="2019"},
+                                           new SelectListItem{Text="2020",Value="2020"},
+                                           new SelectListItem{Text="2021",Value="2021"},
+                                           new SelectListItem{Text="2022",Value="2022"},
+                                           new SelectListItem{Text="2023",Value="2023"},
+                                           new SelectListItem{Text="2024",Value="2024"}
+                                         }, new { @class = "form-select", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        @*</div>*@
+
+                                        <h5 class="card-title">PREVIOUS ACADEMIC RECORD</h5>
+
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">College/School Name <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.Collage_SchoolName, new { @class = "form-control", placeholder = "Enter Name", @required = "required" })
+                                            </div>
+                                        </div>
+                                        @*<div class="row">*@
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Class <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(a => a.Class, new List<SelectListItem>
+                                         {
+                                           new SelectListItem{Text="Class 11",Value="Class 11"},
+                                           new SelectListItem{Text="Class 12",Value="Class 12"},
+                                           new SelectListItem{Text="Polytechnic/Diploma",Value="Polytechnic/Diploma"},
+                                           new SelectListItem{Text="Graduation",Value="Graduation"},
+                                           new SelectListItem{Text="Post Graduation",Value="Post Graduation"},
+                                           new SelectListItem{Text="PhD",Value="PhD"},
+                                           new SelectListItem{Text="Post Doctoraln",Value="Post Doctoral"}
+                                         }, new { @class = "form-select", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Course <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(a => a.Course, ViewBag.coursep as List<SelectListItem>, "Select Course", new { @class = "form-control select2", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">%/CGPA <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.CGPA, new { @class = "form-control", placeholder = "Enter Name", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Year of Study <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownListFor(a => a.PassingYear, new List<SelectListItem>
+                                         {
+                                           new SelectListItem{Text="2012",Value="2012"},
+                                           new SelectListItem{Text="2013",Value="2013"},
+                                           new SelectListItem{Text="2014",Value="2014"},
+                                           new SelectListItem{Text="2015",Value="2015"},
+                                           new SelectListItem{Text="2016",Value="2016"},
+                                           new SelectListItem{Text="2017",Value="2017"},
+                                           new SelectListItem{Text="2018",Value="2018"},
+                                           new SelectListItem{Text="2019",Value="2019"},
+                                           new SelectListItem{Text="2020",Value="2020"},
+                                           new SelectListItem{Text="2021",Value="2021"},
+                                           new SelectListItem{Text="2022",Value="2022"},
+                                           new SelectListItem{Text="2023",Value="2023"},
+                                           new SelectListItem{Text="2024",Value="2024"}
+                                         }, new { @class = "form-select", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="text-center" style="padding-top:20px;">
+                                            @*<button type="button" style="float:left;" class="btn btn-dark" data-bs-toggle="tab" data-bs-target="#profile-edit" aria-selected="false" tabindex="-1" role="tab">Back</button>*@
+                                            <button style="float:right;" type="submit" class="btn btn-danger">Save & Next</button>
+                                        </div>
+                                        @*</div>*@
+                                    }
+
+
+                                </div>
+
+                                <div class="tab-pane fade pt-3" id="profile-Family" role="tabpanel">
+                                    <!-- Change Password Form -->
+
+                                    <h5 class="card-title">Member Detail</h5>
+                                    <div class="show" id="memberadd">
+                                        <input type="hidden" name="sid" id="sid" value="@Model.ID" />
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Full Name <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="text" placeholder="Name" id="name_f" name="name_f" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Relation <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="text" placeholder="Relation" id="Relationid" name="Relationid" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Occupation <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownList("Occupation_f", ViewBag.Occupation as List<SelectListItem>, "Select Occupation", new { @class = "form-control select2", @required = "required", @id = "Occupationid" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Email <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="email" placeholder="Enter Email" id="email_f" name="email_f" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Mobile <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="text" placeholder="Enter Mobile" id="mobile_f" name="mobile_f" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="text-center" style="padding:6px;">
+                                            <input onclick="submitFamily()" type="button" style="float:right;" value="Add" class="btn btn-outline-danger" />
+                                        </div>
+                                    </div>
+                                    <div class="hide" id="memberedit">
+                                        <input type="hidden" name="sid" id="sid" value="@Model.ID" />
+                                        <input type="hidden" name="mid" id="mid" />
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Full Name <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="text" placeholder="Name" id="name_fe" name="name_fe" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Relation <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="text" placeholder="Relation" id="Relationide" name="Relationide" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Occupation <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.DropDownList("Occupation_fe", ViewBag.Occupation as List<SelectListItem>, "Select Occupation", new { @class = "form-control select2", @required = "required", @id = "Occupationide" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Email <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="email" placeholder="Enter Email" id="email_fe" name="email_fe" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Mobile <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="text" placeholder="Enter Mobile" id="mobile_fe" name="mobile_fe" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1" style="padding-top: 30px;">
+                                            <button onclick="EditFamily()" class="btn btn-primary" type="button">Update</button>
+                                        </div>
+                                        <div class="col-md-1" style="padding-top: 30px;">
+                                            <button onclick="CancelShow()" class="btn btn-primary" type="button">Cancel</button>
+                                        </div>
+                                    </div>
+
+
+                                    <table class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Relation</th>
+                                                <th>Occupation</th>
+                                                <th>Email</th>
+                                                <th>Mobile</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="tbody">
+                                            @foreach (var depend in ViewBag.familydetail)
+                                            {
+                                                //DateTime dependsdate = Convert.ToDateTime(depend.DOB);
+                                                <tr>
+                                                    <th>@depend.Name</th>
+                                                    <th>@depend.Relation</th>
+                                                    <th>@depend.MST_Occupation.Occupation</th>
+                                                    <th>@depend.Email</th>
+                                                    <th>@depend.MobileNo</th>
+                                                    <th><a onclick="EditShow(@depend.ID)"><i class="bi bi-pencil"></i></a></th>
+
+                                                </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                    <!-- End Change Password Form -->
+                                    @*<div class="text-center">
+                                            <button style="float:left;" type="button" class="btn btn-dark">Back</button>
+                                            <button type="button" style="float:right;" class="btn btn-danger">Next</button>
+                                        </div>*@
+
+
+                                </div>
+
+
+
+                                <div class="tab-pane fade pt-3" id="profile-Bankdetail" role="tabpanel">
+                                    <!-- Change Password Form -->
+                                    @using (Html.BeginForm("bankdetail", "Student", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                                    {
+                                        @Html.HiddenFor(a => a.ID)
+                                        <div class="row mb-3">
+                                            <label for="currentPassword" class="col-md-4 col-lg-3 col-form-label">Bank Name <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.BankName, new { @class = "form-control", placeholder = "Enter Name", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="newPassword" class="col-md-4 col-lg-3 col-form-label">Account No <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.ACCOUNTNO, new { @class = "form-control", placeholder = "Enter Account No.", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3">
+                                            <label for="renewPassword" class="col-md-4 col-lg-3 col-form-label">IFSC Code <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.IFSCCODE, new { @class = "form-control", placeholder = "Enter IFSC", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+                                            <label for="renewPassword" class="col-md-4 col-lg-3 col-form-label">Bank Document <span style="color:red;">*</span></label>
+                                            <div class="col-md-8 col-lg-9">
+                                                <input type="file" id="bankfile" name="bankfile" class="form-control" onchange="BankFilevalidation()" accept="application/pdf" />
+                                                <p style="color:indianred;">File size must be up to 5 MB and in PDF format only.</p>
+                                                @if (Model.BANKDOCUMENT != null)
+                                                {
+                                                    <a href="@Model.BANKDOCUMENT" target="_blank">View Bank Document</a>
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="text-center">
+                                            @*<button style="float:left;" type="button" class="btn btn-dark">Back</button>*@
+                                            <button type="submit" style="float:right;" class="btn btn-danger">Update</button>
+                                        </div>
+                                    }<!-- End Change Password Form -->
+
+                                </div>
+
+
+
+                                <div class="tab-pane fade pt-3" id="profile-docdetail" role="tabpanel">
+                                    <!-- Change Password Form -->
+                                    <p style="color:darkred">"All Document Type Mandatory For Registration"</p>
+                                    <h5 class="card-title">Document Detail</h5>
+
+
+                                    <div class="show" id="docadd">
+                                        @using (Html.BeginForm("DocumentUpdate", "Student", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                                        {
+                                            <input type="hidden" name="sid" id="sid" value="@Model.ID" />
+                                            <div class="row mb-3">
+                                                <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Document Type <span style="color:red;">*</span></label>
+                                                <div class="col-md-8 col-lg-9">
+                                                    @Html.DropDownList("documentid", ViewBag.documenttype as List<SelectListItem>, new { @class = "form-control select2", @required = "required", @id = "documentid" })
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Upload File <span style="color:red;">*</span></label>
+                                                <div class="col-md-8 col-lg-9">
+                                                    <input type="file" id="docfile" name="docfile" class="form-control"  onchange="Docvalidation()" accept="application/pdf" />
+                                                    <p style="color:indianred;">File size must be up to 5 MB and in PDF format only.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12" style="padding-top: 30px; padding-bottom:7px;">
+                                                <input style="float:right;" type="submit" value="Submit" class="btn btn-danger" />
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="hide" id="docedit">
+                                        @using (Html.BeginForm("DocumentUpdate", "Student", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                                        {
+                                            <input type="hidden" name="did" id="did" />
+                                            <div class="row mb-3">
+                                                <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Document Type <span style="color:red;">*</span></label>
+                                                <div class="col-md-8 col-lg-9">
+                                                    @Html.DropDownList("documentid", ViewBag.documenttype as List<SelectListItem>, "Select Doc. Type", new { @class = "form-control select2", @required = "required", @id = "documentid" })
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label for="validationCustom01" class="col-md-4 col-lg-3 col-form-label">Upload File <span style="color:red;">*</span></label>
+                                                <div class="col-md-8 col-lg-9">
+                                                    <input type="file" id="docfile" name="docfile" class="form-control"  onchange="Docvalidation()" accept="application/pdf" />
+                                                    <p style="color:indianred;">File size must be up to 5 MB and in PDF format only.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12" style="padding-top: 30px; padding-bottom:7px;">
+                                                <input style="float:right;" type="submit" value="Update" class="btn btn-primary" />
+                                            </div>
+                                        }
+                                    </div>
+                                    <table class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Title</th>
+                                                <th>Document</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="tbody">
+                                            @foreach (var docu in ViewBag.documentdetail)
+                                            {
+                                                //DateTime dependsdate = Convert.ToDateTime(depend.DOB);
+                                                <tr>
+                                                    <th>@docu.documentType.Title</th>
+                                                    <th><a href="@docu.DocumentPath" target="_blank">Click Here</a></th>
+                                                    <th><a onclick="EditShowDocumet(@docu.ID,@docu.Did)"><i class="bi bi-pencil"></i></a><span>|</span><a onclick="canceldocShow(@docu.ID)">cancel</a></th>
+                                                </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                    <!-- End Change Password Form -->
+
+
+
+
+                                </div>
+
+                                <div class="tab-pane fade pt-3" id="profile-change-password" role="tabpanel">
+                                    <!-- Change Password Form -->
+                                    @using (Html.BeginForm("updatepwd", "Student", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                                    {
+                                        @Html.HiddenFor(a => a.ID)
+
+                                        <div class="row mb-3">
+                                            <label for="renewPassword" class="col-md-4 col-lg-3 col-form-label">New Password</label>
+                                            <div class="col-md-8 col-lg-9">
+                                                @Html.TextBoxFor(x => x.PwdS, new { @class = "form-control", placeholder = "Enter New Password", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-primary">Change Password</button>
+                                        </div>
+                                    }<!-- End Change Password Form -->
+
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
+                            Saepe animi et soluta ad odit soluta sunt. Nihil quos omnis animi debitis cumque. Accusantium quibusdam perspiciatis qui qui omnis magnam. Officiis accusamus impedit molestias nostrum veniam. Qui amet ipsum iure. Dignissimos fuga tempore dolor.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+@Html.Partial("_Alerts")
+
+<script>
+    // Function for clearing the textboxes
+    function clearTextBox() {
+        $('#EmployeeID').val("");
+        $('#Name').val("");
+        $('#Age').val("");
+        $('#State').val("");
+        $('#Country').val("");
+        $('#btnUpdate').hide();
+        $('#btnAdd').show();
+        $('#Name').css('border-color', 'lightgrey');
+        $('#Age').css('border-color', 'lightgrey');
+        $('#State').css('border-color', 'lightgrey');
+        $('#Country').css('border-color', 'lightgrey');
+    }
+
+
+    function EditShow(id) {
+        debugger;
+        //, name, relation, Occupation, email, MobileNo
+
+         document.getelementbyid("name_fe").value = name;
+         document.getelementbyid("relationide").value = relation;
+         document.getelementbyid("occupationide").value = occupation;
+        document.getelementbyid("mid").value = id;
+         document.getelementbyid("email_fe").value = email;
+        document.getelementbyid("mobile_fe").value = mobileno;
+        var element = document.getelementbyid("memberedit");
+        element.classlist.remove("hide");
+        element.classlist.add("show");
+        var element = document.getelementbyid("memberadd");
+        element.classlist.remove("show");
+        element.classlist.add("hide");
+
+        //$.ajax({
+        //    type: "POST",
+        //    contentType: "application/json; charset=utf-8",
+        //    url: '/Student/MedicalInformationDetail/',
+        //    data: "{id:'" + id + "'}",
+        //    dataType: "html",
+        //    async: true,
+        //    error: function (xhr) {
+        //        debugger;
+        //        alert("Invalid Data");
+        //    },
+        //    success: function (data) {
+        //        debugger;
+        //        console.log(data)
+               
+
+        //    }
+        //});
+
+
+
+
+
+    }
+    function CancelShow() {
+        var element = document.getElementById("memberedit");
+        element.classList.remove("show");
+        element.classList.add("hide");
+        var element = document.getElementById("memberadd");
+        element.classList.remove("hide");
+        element.classList.add("show");
+    }
+
+    function EditShowDocumet(id, did) {
+        document.getElementById("did").value = id;
+        document.getElementById("documentid").value = did;
+        var element = document.getElementById("docedit");
+        element.classList.remove("hide");
+        element.classList.add("show");
+        var element = document.getElementById("docadd");
+        element.classList.remove("show");
+        element.classList.add("hide");
+    }
+    function canceldocShow(id) {
+        var element = document.getElementById("docedit");
+        element.classList.remove("show");
+        element.classList.add("hide");
+        var element = document.getElementById("docadd");
+        element.classList.remove("hide");
+        element.classList.add("show");
+    }
+
+    function submitFamily() {
+        debugger;
+        var sid = $('#sid').val();
+        var Relation = $('#Relationid').val();
+        var Occupation = $('#Occupationid').val();
+        var Email = $('#email_f').val();
+        var Mobile = $('#mobile_f').val();
+        var Name = $('#name_f').val();
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: '/Student/FamilyInformation/',
+            data: "{sid:'" + sid + "',Relation:'" + Relation + "',Occupation:'" + Occupation + "',Email:'" + Email + "',Mobile:'" + Mobile + "',Name:'" + Name + "'}",
+            dataType: "html",
+            async: true,
+            error: function (xhr) {
+                debugger;
+                alert("Invalid Data");
+            },
+            success: function (data) {
+                debugger;
+                const obj = JSON.parse(data);
+                if (obj.success) {
+                    alert(obj.msg);
+                    location.reload();
+                }
+                $.loader.close(true);
+                //$.loader.close(true);
+
+            }
+        });
+    }
+
+    function EditFamily() {
+        debugger;
+        var mid = $('#mid').val();
+        var Relation = $('#Relationide').val();
+        var Occupation = $('#Occupationide').val();
+        var Email = $('#email_fe').val();
+        var Mobile = $('#mobile_fe').val();
+        var Name = $('#name_fe').val();
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: '/Student/FamilyInformationedit/',
+            data: "{mid:'" + mid + "',Relation:'" + Relation + "',Occupation:'" + Occupation + "',Email:'" + Email + "',Mobile:'" + Mobile + "',Name:'" + Name + "'}",
+            dataType: "html",
+            async: true,
+            error: function (xhr) {
+                debugger;
+                alert("Invalid Data");
+            },
+            success: function (data) {
+                debugger;
+                const obj = JSON.parse(data);
+                if (obj.success) {
+                    alert(obj.msg);
+                    location.reload();
+                }
+                $.loader.close(true);
+                //$.loader.close(true);
+
+            }
+        });
+    }
+
+
+    Docvalidation = () => {
+        // Check if any file is selected.
+        var file_size = $('#docfile')[0].files[0].size;
+
+        console.log(file_size);
+        if (file_size > 5000000) {
+            Swal.fire({
+                position: 'center',
+                icon: 'error',
+                title: " Bank Document File upto 5 MB  !",
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+            })
+            $('#bankfile').val('');
+        }
+    }
+
+
+
+
+    BankFilevalidation = () => {
+        // Check if any file is selected.
+        var file_size = $('#bankfile')[0].files[0].size;
+     
+        console.log(file_size);
+        if (file_size > 5000000) {
+            Swal.fire({
+                position: 'center',
+                icon: 'error',
+                title: " Bank Document File upto 5 MB  !",
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+            })
+            $('#bankfile').val('');
+        }
+    }
+</script>
+
+

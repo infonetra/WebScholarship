@@ -1,0 +1,650 @@
+﻿@model WebScholarship.Models.sitehome
+@{
+    ViewBag.Title = "Home Page";
+    var error = TempData["error"];
+}
+
+
+
+<div id="login-modal" class="modal fade login-popup" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="d-inline-block alt-font fw-600 text-dark-gray mb-10 ls-minus-1px heading-">Student Login</h3>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Email Address*</label>
+                        <div class="position-relative form-group mb-20px">
+                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="email" name="username" id="username" placeholder="Enter your email address">
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Enter password*</label>
+                        <div class="position-relative form-group mb-20px">
+                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="password" name="password" id="password" placeholder="Enter your password">
+                        </div>
+                    </div>
+                    <div class="row mt-25px align-items-center">
+                        <div id="errorMessage" style="display: none;" class="alert alert-danger">
+                        </div>
+
+                        <div class="col-xl-5 col-lg-12 col-sm-5 text-center text-sm-end text-lg-start text-xl-end xs-mt-25px flex-divs">
+                            <button class="btn btn-dark-gray btn-small btn-round-edge btn-box-shadow text-uppercase" type="submit">Login Now</button>
+                        </div>
+                        <div class="col-xl-7 col-lg-12 col-sm-7 lg-mb-30px md-mb-0">
+                            <p class="mb-0 fs-14 lh-22 text-center text-sm-start alrea-tex">Don't have an account <a href="#" data-toggle="modal" data-target="#register-modal" data-dismiss="modal">Sign up</a></p>
+                        </div>
+
+                        <div class="col-12 form-results d-none mt-20px mb-0"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<!--<div class="modal fade login-popup" id="login-modal" role="dialog">
+    <div class="modal-dialog">-->
+<!-- Modal content-->
+<!--<div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+            <div class="row g-0">
+                <form id="loginForm">
+                    <div class="col-lg-12">
+                        <div class="p-15 lg-p-10 bg-white modal-form-design">
+                            <h3 class="d-inline-block alt-font fw-600 text-dark-gray mb-10 ls-minus-1px heading-">Student Login</h3>
+
+
+                            <div class="input-field">
+                                <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Email Address*</label>
+                                <div class="position-relative form-group mb-20px">
+                                    <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="email" name="username" placeholder="Enter your email address">
+                                </div>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Enter password*</label>
+                                <div class="position-relative form-group mb-20px">
+                                    <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="password" name="password" placeholder="Enter your password">
+                                </div>
+                            </div>
+
+                            <div class="row mt-25px align-items-center">
+                                <div id="errorMessage" style="display: none;" class="alert alert-danger">
+                                </div>
+
+                                <div class="col-xl-5 col-lg-12 col-sm-5 text-center text-sm-end text-lg-start text-xl-end xs-mt-25px flex-divs">
+                                    <button class="btn btn-dark-gray btn-small btn-round-edge btn-box-shadow text-uppercase submit" type="submit">Login Now</button>
+                                </div>
+                                <div class="col-xl-7 col-lg-12 col-sm-7 lg-mb-30px md-mb-0">
+                                    <p class="mb-0 fs-14 lh-22 text-center text-sm-start alrea-tex">Don't have an account <a href="#" data-toggle="modal" data-target="#register-modal" data-dismiss="modal">Sign up</a></p>
+                                </div>
+
+                                <div class="col-12 form-results d-none mt-20px mb-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>-->
+<!-- Modal -->
+
+
+<div id="GetTouchForm-modal" class="modal fade login-popup" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="d-inline-block alt-font fw-600 text-dark-gray mb-10 ls-minus-1px heading-">Lets Get In Touch</h3>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="GetTouchForm">
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Query *</label>
+                        <div class="position-relative form-group mb-20px">
+                            @Html.DropDownList("query", ViewBag.query as List<SelectListItem>, "Select", new { @class = "ps-0 border-radius-0px required" })
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Full Name*</label>
+                        <div class="position-relative form-group mb-20px">
+                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="text" id="gname" name="gname" placeholder="Enter your full name">
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Email Address*</label>
+                        <div class="position-relative form-group mb-20px">
+                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="email" id="gemail" name="gemail" placeholder="Enter your email address">
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Mobile No*</label>
+                        <div class="position-relative form-group mb-20px">
+                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="text" id="gmobile" name="gmobile" placeholder="Enter mobile no">
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Subject*</label>
+                        <div class="position-relative form-group mb-20px">
+                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="text" id="gsubject" name="gsubject" placeholder="Enter subject">
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Message*</label>
+                        <div class="position-relative form-group mb-20px">
+                            <textarea class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" name="gmessage" id="gmessage" placeholder="Enter your message"></textarea>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row mt-25px align-items-center">
+                        <div id="errorMessage" style="display: none;" class="alert alert-danger">
+                        </div>
+
+                        <div class="col-xl-5 col-lg-12 col-sm-5 text-center text-sm-end text-lg-start text-xl-end xs-mt-25px flex-divs">
+                            <button class="btn btn-dark-gray btn-small btn-round-edge btn-box-shadow text-uppercase" type="submit">Send Ne</button>
+                        </div>
+
+                        <div class="col-12 form-results d-none mt-20px mb-0"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade register-popup login-popup" id="register-modal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+            <div class="row g-0">
+
+                <div class="col-lg-12">
+                    <div class="p-15 lg-p-10 bg-white modal-form-design">
+                        <h3 class="d-inline-block alt-font fw-600 text-dark-gray mb-10 ls-minus-1px heading-">Student Register</h3>
+                        <form id="SignupForm">
+                            <div class="row">
+
+                                <div class="col-md-12">
+                                    <div class="input-field">
+                                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">College *</label>
+                                        <div class="position-relative form-group mb-20px">
+                                            @Html.DropDownList("college", ViewBag.college as List<SelectListItem>, "Select", new { @class = "ps-0 border-radius-0px required" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="input-field">
+                                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Enter Full Name*</label>
+                                        <div class="position-relative form-group mb-20px">
+                                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="text" name="name" id="name" placeholder="Enter name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-field">
+                                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Email Address*</label>
+                                        <div class="position-relative form-group mb-20px">
+                                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="email" name="email" id="email" placeholder="Enter your email address">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-field">
+                                        <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Enter Mobile Number*</label>
+                                        <div class="position-relative form-group mb-20px">
+                                            <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="text" name="mobile" id="mobile" placeholder="Enter mobile number">
+                                        </div>
+                                    </div>
+                                </div>
+                                @*<div class="col-md-6">
+                                        <div class="input-field">
+                                            <label for="exampleInputEmail1" class="form-label fs-14 text-uppercase text-dark-gray fw-600 mb-0">Password*</label>
+                                            <div class="position-relative form-group mb-20px">
+                                                <input class="ps-0 border-radius-0px border-color-dark-gray bg-transparent form-control required" type="text" name="pwd" id="pwd" placeholder="Enter password">
+                                            </div>
+                                        </div>
+                                    </div>*@
+                            </div>
+
+
+
+                            <div class="row mt-25px align-items-center">
+                                <div id="errorMessagesignup" style="display: none;" class="alert alert-danger">
+                                </div>
+                                <div class="col-xl-5 col-lg-12 col-sm-5 text-center text-sm-end text-lg-start text-xl-end xs-mt-25px flex-divs">
+                                    <button class="btn btn-dark-gray btn-small btn-round-edge btn-box-shadow text-uppercase" type="submit">Register Now</button>
+                                </div>
+
+                                <div class="col-xl-7 col-lg-12 col-sm-7 lg-mb-30px md-mb-0">
+                                    <p class="mb-0 fs-14 lh-22 text-center text-sm-start alrea-tex">Already have an account <a href="#" data-toggle="modal" data-target="#login-modal" data-dismiss="modal">Login here</a></p>
+
+                                </div>
+
+                                <div class="col-12 form-results d-none mt-20px mb-0"></div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- start section -->
+<section class="p-0 overflow-hidden bg-dark-gray full-screen ipad-top-space-margin md-h-auto position-relative md-pb-70px sm-pb-40px cover-background" style="background-image: url('../../Content/foundation/images/demo-elearning-hero-bg.jpg')">
+    <div class="background-position-center-top h-100 w-100 position-absolute left-0px top-0" style="background-image: url('../../Content/foundation/images/vertical-line-bg-small.svg')"></div>
+    <div id="particles-style-01" class="h-100 position-absolute left-0px top-0 w-100" data-particle="true" data-particle-options='{"particles": {"number": {"value": 6,"density": {"enable": true,"value_area": 2000}},"color": {"value": ["#d5d52b", "#d5d52b", "#d5d52b", "#d5d52b", "#d5d52b"]},"shape": {"type": "circle","stroke":{"width":0,"color":"#000000"}},"opacity": {"value": 1,"random": false,"anim": {"enable": false,"speed": 1,"sync": false}},"size": {"value": 8,"random": true,"anim": {"enable": false,"sync": true}},"line_linked":{"enable":false,"distance":0,"color":"#ffffff","opacity":1,"width":1},"move": {"enable": true,"speed":1,"direction": "right","random": false,"straight": false}},"interactivity": {"detect_on": "canvas","events": {"onhover": {"enable": false,"mode": "repulse"},"onclick": {"enable": false,"mode": "push"},"resize": true}},"retina_detect": false}'></div>
+    <div class="position-absolute left-minus-80px top-25" data-bottom-top="transform: translateY(-80px)" data-top-bottom="transform: translateY(80px)"> <img src="~/Content/foundation/images/demo-elearning-01.png" alt=""> </div>
+    <div class="container h-100">
+        <div class="row align-items-center justify-content-center h-100">
+            <div class="col-xl-5 col-lg-6 col-md-12 text-white text-center text-lg-start position-relative z-index-1 d-flex flex-column justify-content-center h-100 md-mt-50px md-mb-20px xs-mb-10px" data-anime='{ "el": "childs", "opacity": [0, 1], "rotateY": [90, 0], "rotateZ": [-10, 0], "translateY": [80, 0], "translateZ": [50, 0], "staggervalue": 200, "duration": 600, "delay": 100, "easing": "easeOutCirc" }'>
+                <span class="alt-font fs-75 lh-65 sm-fs-60 fw-500 mb-25px ls-minus-2px lh-35 fonts-75">HGIEL Scholarship Program <br> 2024-25.</span>
+                <div class="mb-30px w-80 md-w-60 sm-w-100 d-block mx-auto mx-lg-0 overflow-hidden">
+                    <span class="fs-18 fw-300 opacity-5 d-inline-block">
+                        Scholarship window open for Batch of <br>
+                        2024-25 Last date: 31st December 2024
+                    </span>
+                </div>
+                <div class="overflow-hidden"> <a href="#" data-toggle="modal" data-target="#login-modal" class="btn btn-extra-large btn-base-color btn-rounded btn-switch-text fw-600 d-inline-block me-25px sm-me-10px align-middle left-icon"> <span> <span><i class="feather icon-feather-thumbs-up"></i></span> <span class="btn-double-text ls-minus-05px" data-text="Get started">Apply Now</span> </span> </a> </div>
+            </div>
+            <div class="col-xl-7 col-lg-6 pt-30px lg-pt-0">
+                <div class="position-relative outside-box-right-10 md-outside-box-right-0 atropos" data-atropos="">
+                    <div class="atropos-scale">
+                        <div class="atropos-rotate">
+                            <div class="atropos-inner text-center w-100">
+                                <div data-atropos-offset="-1" class="position-absolute left-0px right-0px"> <img src="~/Content/foundation/images/demo-elearning-hero-banner-01.png" alt=""> </div>
+                                <img data-atropos-offset="1" class="position-relative z-index-9 animation-float" src="~/Content/foundation/images/demo-elearning-hero-banner-02.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end section -->
+@*<section class="spons-sec">
+        <div class="container">
+            <div class="d-flex">
+                <ul>
+                    <li>
+                        <center>
+                            <img src="~/Content/foundation/images/spo-1.png" alt="" />
+                        </center>
+                        <b>A CSR Project by</b>
+                    </li>
+                    <li>
+                        <center>
+                            <img src="~/Content/foundation/images/spo-2.png" alt="" />
+                        </center>
+                        <b>Implementation Partner</b>
+                    </li>
+                    <li>
+                        <center>
+                            <img src="~/Content/foundation/images/spo-3.png" alt="" />
+                        </center>
+                        <b>Execution Partner</b>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>*@
+<section class="program-sec">
+    <div class="container">
+        <h5 class="head-text">Program Introduction</h5>
+        <div class="program-start-sec">
+            <div class="program-text">
+                <i class="count-">01</i> <b>A CSR Project by</b>
+                <p>The HGIEL Scholarship Program is a flagship initiative of H.G Infra Engg. Ltd and H.G. Foundation dedicated to providing financial assistance to students from economically disadvantaged backgrounds. Our goal is simple: to ensure that no talented student is held back from achieving their educational aspirations due to financial barriers. By partnering with prestigious government institutions, we aim to create a pathway for promising students to pursue diploma and undergraduate programs in fields like Polytechnic, Para Medical, Medical, and Engineering courses. </p>
+            </div>
+            <div class="program-text">
+                <i class="count-">02</i> <b>Why This Scholarship Matters:</b>
+                <p>In many parts of Rajasthan, a lack of financial resources is still a major impediment to education. This scholarship isn’t just about financial support—it’s about empowering students to break the cycle of poverty, achieve academic excellence, and contribute meaningfully to their families and society. </p>
+                <p>This is why we have set up this program to cater to students specifically from economically weaker sections, giving them the chance to study at some of the best government institutions in Rajasthan, covering up to 100% of their tuition fees. </p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="scolor-sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-11 position-relative" data-anime='{ "el": "childs", "translateX": [30, 0], "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 100, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                <div class="scrol-text">
+                    <h5 class="head-text">Scholarship Categories</h5>
+                    <div class="sc-cat-">
+                        <ul>
+                            <li> <i class="count-">01</i> <b>Diploma Scholarships</b> </li>
+                            <li>
+                                <i class="count-">02</i> <b>Undergraduate Scholarships</b>
+                                <p>
+                                    (MBBS, BAMS, BUMS, BHMS  / B. Tech /<br>
+                                    B. Sc (Agriculture) / B.Sc. Nursing)
+                                </p>
+                            </li>
+                            <li>
+                                <p>Each scholarship type is tailored to cover either a significant portion or the entirety of the tuition fees for deserving students. This ensures that students can focus entirely on their studies without worrying about finances.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 col-lg-6 text-center md-mb-50px sm-mb-30px" data-anime='{ "el": "childs", "opacity": [0, 1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                <div class="position-relative lg-pe-0 md-outside-box-left-0 atropos" data-atropos>
+                    <div class="atropos-scale">
+                        <div class="atropos-rotate">
+                            <div class="atropos-inner text-center w-100 overflow-visible">
+                                <div data-atropos-offset="-5" class="position-absolute left-0px">
+                                    <img src="~/Content/foundation/images/demo-elearning-06.webp" alt="">
+                                </div>
+                                <img data-atropos-offset="5" class="position-relative z-index-9" src="~/Content/foundation/images/second-img.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- start section -->
+<section id="down-section" class="seccri-sec background-position-left-top background-no-repeat position-relative" style="background-image: url('images/demo-elearning-02.png')">
+    <div class="position-absolute right-0px top-30px" data-bottom-top="transform: translateY(80px)" data-top-bottom="transform: translateY(-80px)"> <img src="~/Content/foundation/images/demo-elearning-04.png" alt=""> </div>
+    <div class="container">
+        <h5 class="head-text">Eligibility Criteria</h5>
+        <div class="seccri-text">
+            <div class="seccri-t1">
+                <i class="count-">01</i> <img src="~/Content/foundation/images/sc-1.svg" alt="" />
+                <div class="sec-text">
+                    <b>Academic Performance</b>
+                    <p>Minimum of <stronge>60% marks</stronge> in achieved in previous year of qualifying examination </p>
+                </div>
+            </div>
+            <div class="seccri-t1">
+                <i class="count-">02</i> <img src="~/Content/foundation/images/sc-2.svg" alt="" />
+                <div class="sec-text">
+                    <b>Family Income</b>
+                    <p>Priority given to students with a family income of up to <stronge>₹5 lakh per annum</stronge>.</p>
+                </div>
+            </div>
+            <div class="seccri-t1">
+                <i class="count-">03</i> <img src="~/Content/foundation/images/sc-3.svg" alt="" />
+                <div class="sec-text">
+                    <b>Gender Inclusivity</b>
+                    <p><stronge>50%</stronge> of seats are reserved for <stronge>female students</stronge>, promoting gender equality and empowerment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end section -->
+
+<section class="ppo-sec">
+    <div class="container">
+        <h5 class="head-text">
+            Program Process <br>
+            Overview
+
+        </h5>
+        <div class="ppo-section">
+            <div class="first-t">
+                <div class="ppo-text-sec">
+                    <div class="seccri-t1">
+                        <center>
+                            <img src="~/Content/foundation/images/ppo-1.svg" alt="" />
+                        </center>
+                        <div class="sec-text">
+                            <b>College Selection</b>
+                            <p>We liaison with reputable government colleges to identify potential candidates</p>
+                        </div>
+                    </div>
+                    <span> <i>01</i> </span>
+                </div>
+                <div class="ppo-text-sec">
+                    <div class="seccri-t1">
+                        <center>
+                            <img src="~/Content/foundation/images/ppo-2.svg" alt="" />
+                        </center>
+                        <div class="sec-text">
+                            <b>Student Shortlisting</b>
+                            <p>Colleges will help shortlist eligible students based on academic performance and family income.</p>
+                        </div>
+                    </div>
+                    <span> <i>02</i> </span>
+                </div>
+                <div class="ppo-text-sec">
+                    <div class="seccri-t1">
+                        <center>
+                            <img src="~/Content/foundation/images/ppo-3.svg" alt="" />
+                        </center>
+                        <div class="sec-text">
+                            <b>Online Registration</b>
+                            <p>Shortlisted students complete a simple, online registration and upload required documents</p>
+                        </div>
+                    </div>
+                    <span> <i>03</i> </span>
+                </div>
+            </div>
+            <div class="last-t">
+                <div class="ppo-text-sec">
+                    <div class="seccri-t1">
+                        <center>
+                            <img src="~/Content/foundation/images/ppo-4.svg" alt="" />
+                        </center>
+                        <div class="sec-text">
+                            <b>Direct Fund Transfer</b>
+                            <p>After final selection, scholarship funds are directly transferred to the student’s account, ensuring complete transparency.</p>
+                        </div>
+                    </div>
+                    <span> <i>05</i> </span>
+                </div>
+                <div class="ppo-text-sec">
+                    <div class="seccri-t1">
+                        <center>
+                            <img src="~/Content/foundation/images/ppo-5.svg" alt="" />
+                        </center>
+                        <div class="sec-text">
+                            <b>Interview & Verification</b>
+                            <p>Shortlisted students undergo an interview to understand their aspirations. We then conduct document verification and physical background checks for authenticity.</p>
+                        </div>
+                    </div>
+                    <span> <i>04</i> </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="stm-sec">
+    <div class="container">
+        <div class="scolor-start">
+            <div class="scrol-img"><img src="~/Content/foundation/images/third-img.png" alt="" /></div>
+            <div class="scrol-text">
+                <h5 class="head-text">
+                    What This Means <br>
+                    for Colleges
+                </h5>
+                <p>We believe that educational institutions play a pivotal role in nurturing talent. Through this partnership, we want to ensure that deserving students in your college receive the support they need to succeed. By working together, we can identify promising students, mentor them, and help them build a brighter future for themselves and their families.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="ei-sec">
+    <div class="container">
+        <div class="ei-content-sec">
+            <h5 class="head-text">Expected Impact</h5>
+            <div class="icon-section-right">
+                <div class="exp-text-sec">
+                    <i class="count-">01</i> <img src="~/Content/foundation/images/ei-1.svg" alt="" /> <b>
+                        Increase Access to Quality <br>
+                        Education
+                    </b>
+                </div>
+                <div class="exp-text-sec">
+                    <i class="count-">02</i> <img src="~/Content/foundation/images/ei-2.svg" alt="" /> <b>
+                        Empower Women through <br>
+                        Reserved Seats
+                    </b>
+                </div>
+                <div class="exp-text-sec">
+                    <i class="count-">03</i> <img src="~/Content/foundation/images/ei-3.svg" alt="" /> <b>
+                        Create Long-term <br>
+                        Socio-economic Impact
+                    </b>
+                </div>
+                <div class="exp-text-sec">
+                    <i class="count-">04</i> <img src="~/Content/foundation/images/ei-4.svg" alt="" /> <b>
+                        Promote Academic <br>
+                        Excellence
+                    </b>
+                </div>
+                <div class="exp-text-sec">
+                    <i class="count-">05</i> <img src="~/Content/foundation/images/ei-5.svg" alt="" /> <b>
+                        Alleviate Financial Stress <br>
+                        for Families
+                    </b>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="fix-section-footer">
+    <a href="#" data-toggle="modal" data-target="#login-modal" class="btn btn-very-small border-1 btn-transparent-white-light btn-round-edge apply-now">Apply Now</a>
+
+
+    <a href="#" class="btn-extra-large get-started-btn btn-rounded with-rounded btn-gradient-flamingo-amethyst-green btn-box-shadow" style="transition: none; text-align: inherit; line-height: 27px; border-width: 1px; margin: 0px; letter-spacing: 0px; font-weight: 500; font-size: 18px;" data-toggle="modal" data-target="#GetTouchForm-modal">
+        Get
+        in touch<span class="bg-white text-base-color" style="transition: none; text-align: inherit; line-height: 27px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 0px; font-weight: 500; font-size: 18px;"></span>
+    </a>
+
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" />
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    $("#loginForm").submit(function (event) {
+        event.preventDefault(); // Prevent default form submission
+        Swal.showLoading();
+        $.ajax({
+            url: '@Url.Action("Login", "Home")',
+            type: 'POST',
+            data: {
+                username: $("#username").val(),
+                password: $("#password").val()
+            },
+            success: function (response) {
+                Swal.close();
+                if (response.success) {
+                    // Close modal and redirect on successful login
+                    $("#login-modal").modal('hide');
+                    window.location.href = response.redirectUrl;
+                } else {
+                    // Show error message in the modal on failure
+                    $("#errorMessage").text(response.message).show();
+                }
+            },
+            error: function () {
+                $("#errorMessage").text("An unexpected error occurred. Please try again.").show();
+            }
+        });
+    });
+
+    $("#SignupForm").submit(function (event) {
+        event.preventDefault(); // Prevent default form submission
+        Swal.showLoading();
+        $.ajax({
+            url: '@Url.Action("Signup", "Home")',
+            type: 'POST',
+            data: {
+                college: $("#college").val(),
+                name: $("#name").val(),
+                email: $("#email").val(),
+                mobile: $("#mobile").val(),
+               /* pwd: $("#pwd").val()*/
+            },
+            success: function (response) {
+                Swal.close();
+                if (response.success) {
+                    // Close modal and redirect on successful login
+                    $("#login-modal").modal('hide');
+                    window.location.href = response.redirectUrl;
+                } else {
+                    // Show error message in the modal on failure
+                    $("#errorMessagesignup").text(response.message).show();
+                }
+            },
+            error: function () {
+                $("#errorMessage").text("An unexpected error occurred. Please try again.").show();
+            }
+        });
+    });
+
+   $("#GetTouchForm").submit(function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        $.ajax({
+            url: '@Url.Action("GetTouchForm", "Home")',
+            type: 'POST',
+            data: {
+                query: $("#query").val(),
+                name: $("#gname").val(),
+                email: $("#gemail").val(),
+                mobile: $("#gmobile").val(),
+                subject: $("#gsubject").val(),
+                message: $("#gmessage").val()
+            },
+            success: function (response) {
+                if (response.success) {
+                    // Close modal and redirect on successful login
+                    $("#GetTouchForm-modal").modal('hide');
+                    window.location.href = response.redirectUrl;
+                } else {
+                    // Show error message in the modal on failure
+                    $("#errorMessagesignup").text(response.message).show();
+                }
+            },
+            error: function () {
+                $("#errorMessage").text("An unexpected error occurred. Please try again.").show();
+            }
+        });
+    });
+});
+</script>
+
+
+

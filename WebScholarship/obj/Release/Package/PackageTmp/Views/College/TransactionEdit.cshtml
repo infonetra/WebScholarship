@@ -1,0 +1,65 @@
+﻿@model WebScholarship.MST_scholarshipsTransation
+@{
+    ViewBag.Title = "TransactionEdit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="section">
+    <div class="row">
+
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Transaction Form</h5>
+                    <!-- Custom Styled Validation -->
+                    @using (Html.BeginForm("TransactionEdit", "College", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                    {
+
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Student<span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.ScholarshipsEnrollID, ViewBag.scholership as List<SelectListItem>, "Select Student", new { @class = "form-control select2", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Transfer Amount <span style="color:red;">*</span></label>
+                            @Html.TextAreaFor(x => x.Amount, new { @class = "form-control", placeholder = "Enter Amount", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Transaction Detail <span style="color:red;">*</span></label>
+                            @Html.TextAreaFor(x => x.TransationID, new { @class = "form-control", placeholder = "Enter Transaction ID etc.", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Transaction Date <span style="color:red;">*</span></label>
+                            @Html.TextBoxFor(x => x.DebitDate, new { @class = "form-control", placeholder = "Enter Transaction Date", @required = "required", @type = "date" })
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationCustom01" class="form-label">Attachment <a target="_blank" href="@Model.Attachement">view</a><span style="color:red;">*</span></label>
+                            <input class="form-control" type="file" id="imgProfileC" name="imgProfileC" required="required">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationDefault04" class="form-label">Status <span style="color:red;">*</span></label>
+                            @Html.DropDownListFor(x => x.IsActive, new List<SelectListItem>
+                        {
+                           new SelectListItem{Text="Active",Value="true",Selected=true},
+                           new SelectListItem{Text="DeActive",Value="false"}
+                        }, new { @id = "IsActive", @class = "form-select", @required = "required" })
+                        </div>
+                        @Html.HiddenFor(a => a.ID)
+                        @Html.HiddenFor(a => a.CreatedBy)
+                        @Html.HiddenFor(a => a.ID)                     
+                        <div class="col-12">
+                            <button class="btn btn-primary" type="submit">Submit</button>
+                            <a class="btn btn-danger" href="@Url.Action("Dashboard","College")">Cancel</a>
+                        </div>
+                    }
+                    <!-- End Custom Styled Validation -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+

@@ -1,0 +1,970 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="hgscholarshipModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="BankDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StudentID" Type="int" />
+    <Property Name="BankName" Type="nvarchar" MaxLength="100" />
+    <Property Name="IFSCCODE" Type="nvarchar" MaxLength="100" />
+    <Property Name="ACCOUNTNO" Type="nvarchar" MaxLength="50" />
+    <Property Name="BANKDOCUMENT" Type="nvarchar(max)" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreateBy" Type="int" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdateDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="document">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Did" Type="int" />
+    <Property Name="StudentId" Type="int" />
+    <Property Name="DocumentPath" Type="nvarchar(max)" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CraeteBy" Type="int" />
+    <Property Name="CreateDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="documentType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="100" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreateDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FAQ">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Question" Type="nvarchar(max)" />
+    <Property Name="Answer" Type="nvarchar(max)" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_City">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="City_Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="State_ID" Type="int" />
+    <Property Name="District_ID" Type="int" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Collage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CollageName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Username" Type="nvarchar" MaxLength="50" />
+    <Property Name="password" Type="varbinary(max)" />
+    <Property Name="Location" Type="nvarchar" MaxLength="50" />
+    <Property Name="Courseoffered" Type="nvarchar(max)" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="13" />
+    <Property Name="EmailID" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Course">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Course" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_District">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="District_Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="StateID" Type="int" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Education">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Collage_SchoolName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Class" Type="nvarchar" MaxLength="100" />
+    <Property Name="Course" Type="int" />
+    <Property Name="StudentID" Type="int" />
+    <Property Name="CGPA" Type="nvarchar" MaxLength="50" />
+    <Property Name="PassingYear" Type="nvarchar" MaxLength="50" />
+    <Property Name="Collage_SchoolName_P" Type="nvarchar" MaxLength="100" />
+    <Property Name="Class_P" Type="int" />
+    <Property Name="Course_P" Type="int" />
+    <Property Name="StudyYear" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsEducation" Type="bit" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Family">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Relation" Type="nvarchar" MaxLength="50" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="OccupationID" Type="int" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="13" />
+    <Property Name="AlternateNo" Type="nvarchar" MaxLength="13" />
+    <Property Name="StudentID" Type="int" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Language">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Language" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Occupation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Occupation" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Query">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Query" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Religion">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Religion_Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Role">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Role" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_scholarships">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="scholarship" Type="nvarchar(max)" />
+    <Property Name="Year" Type="nvarchar" MaxLength="50" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_scholarshipsEnroll">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="scholarshipID" Type="int" />
+    <Property Name="Studentid" Type="int" />
+    <Property Name="Status" Type="int" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_scholarshipsTransation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ScholarshipsEnrollID" Type="int" />
+    <Property Name="TransationID" Type="nvarchar(max)" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Attachement" Type="nvarchar(max)" />
+    <Property Name="DebitDate" Type="datetime" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_State">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="State_Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_Status">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_StudentLogin">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CollegeID" Type="int" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Password" Type="varbinary(max)" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="13" />
+    <Property Name="EmailId" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsApprove" Type="bit" />
+    <Property Name="ApproveBy" Type="int" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_User">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Password" Type="varbinary(max)" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="13" />
+    <Property Name="EmailId" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsPasswordUpdate" Type="bit" />
+    <Property Name="RoleID" Type="int" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="MST_UserQuery">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="13" />
+    <Property Name="SelectQuery" Type="int" />
+    <Property Name="Subject" Type="nvarchar(max)" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="Student">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApplicationID" Type="nvarchar" MaxLength="100" />
+    <Property Name="StudentID" Type="nvarchar" MaxLength="100" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="Mobile" Type="nvarchar" MaxLength="13" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="PwdS" Type="nvarchar" MaxLength="100" />
+    <Property Name="Password" Type="varbinary(max)" />
+    <Property Name="ProfileDoc" Type="nvarchar(max)" />
+    <Property Name="IsApprove" Type="bit" />
+    <Property Name="ApproveBy" Type="int" />
+    <Property Name="IsReject" Type="bit" />
+    <Property Name="RejectBy" Type="int" />
+    <Property Name="State" Type="int" />
+    <Property Name="District" Type="int" />
+    <Property Name="City" Type="int" />
+    <Property Name="Address" Type="nvarchar" MaxLength="100" />
+    <Property Name="Pincode" Type="nvarchar" MaxLength="100" />
+    <Property Name="AnnualFamilyIncome" Type="nvarchar" MaxLength="100" />
+    <Property Name="LanguageId" Type="int" />
+    <Property Name="DOB" Type="datetime" />
+    <Property Name="AadharNo" Type="nvarchar" MaxLength="100" />
+    <Property Name="PanNo" Type="nvarchar" MaxLength="100" />
+    <Property Name="Photo" Type="nvarchar" MaxLength="100" />
+    <Property Name="Collage" Type="int" />
+    <Property Name="Religion" Type="int" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="100" />
+    <Property Name="IsRegistration" Type="bit" />
+    <Property Name="Collage_SchoolName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Class" Type="nvarchar" MaxLength="100" />
+    <Property Name="Course" Type="int" />
+    <Property Name="CGPA" Type="nvarchar" MaxLength="50" />
+    <Property Name="PassingYear" Type="nvarchar" MaxLength="50" />
+    <Property Name="Collage_SchoolName_P" Type="nvarchar" MaxLength="100" />
+    <Property Name="Class_P" Type="nvarchar" MaxLength="100" />
+    <Property Name="Course_P" Type="int" />
+    <Property Name="StudyYear" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsEducation" Type="bit" />
+    <Property Name="BankName" Type="nvarchar" MaxLength="100" />
+    <Property Name="IFSCCODE" Type="nvarchar" MaxLength="100" />
+    <Property Name="ACCOUNTNO" Type="nvarchar" MaxLength="50" />
+    <Property Name="BANKDOCUMENT" Type="nvarchar(max)" />
+    <Property Name="IsBank" Type="bit" />
+    <Property Name="IsDocument" Type="bit" />
+    <Property Name="IsFamily" Type="bit" />
+    <Property Name="CreatedBy" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="UpdateBy" Type="int" />
+    <Property Name="UpdatedDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="Status" Type="int" />
+  </EntityType>
+  <Association Name="FK_BankDetail_Student">
+    <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+    <End Role="BankDetail" Type="Self.BankDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="BankDetail">
+        <PropertyRef Name="StudentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_document_documentType">
+    <End Role="documentType" Type="Self.documentType" Multiplicity="0..1" />
+    <End Role="document" Type="Self.document" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="documentType">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="document">
+        <PropertyRef Name="Did" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_document_Student">
+    <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+    <End Role="document" Type="Self.document" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="document">
+        <PropertyRef Name="StudentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_City_MST_District">
+    <End Role="MST_District" Type="Self.MST_District" Multiplicity="0..1" />
+    <End Role="MST_City" Type="Self.MST_City" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_District">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_City">
+        <PropertyRef Name="District_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_City_MST_State">
+    <End Role="MST_State" Type="Self.MST_State" Multiplicity="0..1" />
+    <End Role="MST_City" Type="Self.MST_City" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_State">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_City">
+        <PropertyRef Name="State_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_District_MST_State">
+    <End Role="MST_State" Type="Self.MST_State" Multiplicity="0..1" />
+    <End Role="MST_District" Type="Self.MST_District" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_State">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_District">
+        <PropertyRef Name="StateID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Education_MST_Course">
+    <End Role="MST_Course" Type="Self.MST_Course" Multiplicity="0..1" />
+    <End Role="MST_Education" Type="Self.MST_Education" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Course">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Education">
+        <PropertyRef Name="Course" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Education_MST_Course1">
+    <End Role="MST_Course" Type="Self.MST_Course" Multiplicity="0..1" />
+    <End Role="MST_Education" Type="Self.MST_Education" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Course">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Education">
+        <PropertyRef Name="Course_P" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Education_Student">
+    <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+    <End Role="MST_Education" Type="Self.MST_Education" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Education">
+        <PropertyRef Name="StudentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Family_MST_Occupation">
+    <End Role="MST_Occupation" Type="Self.MST_Occupation" Multiplicity="0..1" />
+    <End Role="MST_Family" Type="Self.MST_Family" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Occupation">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Family">
+        <PropertyRef Name="OccupationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Family_Student">
+    <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+    <End Role="MST_Family" Type="Self.MST_Family" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Family">
+        <PropertyRef Name="StudentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_scholarshipsEnroll_MST_scholarships">
+    <End Role="MST_scholarships" Type="Self.MST_scholarships" Multiplicity="0..1" />
+    <End Role="MST_scholarshipsEnroll" Type="Self.MST_scholarshipsEnroll" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_scholarships">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_scholarshipsEnroll">
+        <PropertyRef Name="scholarshipID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_scholarshipsEnroll_Student">
+    <End Role="Student" Type="Self.Student" Multiplicity="0..1" />
+    <End Role="MST_scholarshipsEnroll" Type="Self.MST_scholarshipsEnroll" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_scholarshipsEnroll">
+        <PropertyRef Name="Studentid" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_StudentLogin_MST_Collage">
+    <End Role="MST_Collage" Type="Self.MST_Collage" Multiplicity="0..1" />
+    <End Role="MST_StudentLogin" Type="Self.MST_StudentLogin" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Collage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_StudentLogin">
+        <PropertyRef Name="CollegeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_User_MST_Role">
+    <End Role="MST_Role" Type="Self.MST_Role" Multiplicity="0..1" />
+    <End Role="MST_User" Type="Self.MST_User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Role">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_User">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_UserQuery_MST_Query">
+    <End Role="MST_Query" Type="Self.MST_Query" Multiplicity="0..1" />
+    <End Role="MST_UserQuery" Type="Self.MST_UserQuery" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Query">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_UserQuery">
+        <PropertyRef Name="SelectQuery" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_City">
+    <End Role="MST_City" Type="Self.MST_City" Multiplicity="0..1" />
+    <End Role="Student" Type="Self.Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_City">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="City" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_Collage">
+    <End Role="MST_Collage" Type="Self.MST_Collage" Multiplicity="0..1" />
+    <End Role="Student" Type="Self.Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Collage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="Collage" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_District">
+    <End Role="MST_District" Type="Self.MST_District" Multiplicity="0..1" />
+    <End Role="Student" Type="Self.Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_District">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="District" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_Language">
+    <End Role="MST_Language" Type="Self.MST_Language" Multiplicity="0..1" />
+    <End Role="Student" Type="Self.Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Language">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="LanguageId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_Religion">
+    <End Role="MST_Religion" Type="Self.MST_Religion" Multiplicity="0..1" />
+    <End Role="Student" Type="Self.Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Religion">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="Religion" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_State">
+    <End Role="MST_State" Type="Self.MST_State" Multiplicity="0..1" />
+    <End Role="Student" Type="Self.Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_State">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="State" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="spAuthenticateStudent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Username" Type="nvarchar" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="spAuthenticateUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Username" Type="nvarchar" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar" Mode="In" />
+    <Parameter Name="RoleID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_City" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="City_Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="State_ID" Type="int" Mode="In" />
+    <Parameter Name="District_ID" Type="int" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Collage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="CollageName" Type="nvarchar" Mode="In" />
+    <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar" Mode="In" />
+    <Parameter Name="Location" Type="nvarchar" Mode="In" />
+    <Parameter Name="MobileNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="EmailID" Type="nvarchar" Mode="In" />
+    <Parameter Name="ActionBy" Type="int" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Course" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Course" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_District" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="District_Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="StateID" Type="int" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Education" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Collage_SchoolName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Course" Type="int" Mode="In" />
+    <Parameter Name="StudentID" Type="int" Mode="In" />
+    <Parameter Name="CGPA" Type="nvarchar" Mode="In" />
+    <Parameter Name="PassingYear" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Family" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Relation" Type="nvarchar" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="OccupationID" Type="int" Mode="In" />
+    <Parameter Name="Email" Type="nvarchar" Mode="In" />
+    <Parameter Name="MobileNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="AlternateNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="StudentID" Type="int" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_FAQ" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Question" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="Answer" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Language" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Language" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Occupation" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Occupation" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Query" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Query" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Religion" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Religion_Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Role" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_scholarships" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="scholarship" Type="nvarchar" Mode="In" />
+    <Parameter Name="Year" Type="nvarchar" Mode="In" />
+    <Parameter Name="Description" Type="nvarchar(max)" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_State" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="State_Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_Status" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_StudentRegistor" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar" Mode="In" />
+    <Parameter Name="MobileNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="EmailId" Type="nvarchar" Mode="In" />
+    <Parameter Name="CollegeID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_USER" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar" Mode="In" />
+    <Parameter Name="MobileNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="EmailId" Type="nvarchar" Mode="In" />
+    <Parameter Name="IsPasswordUpdate" Type="bit" Mode="In" />
+    <Parameter Name="RoleID" Type="int" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="spMST_UserQuery" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ID" Type="int" Mode="In" />
+    <Parameter Name="Name" Type="nvarchar" Mode="In" />
+    <Parameter Name="Email" Type="nvarchar" Mode="In" />
+    <Parameter Name="MobileNo" Type="nvarchar" Mode="In" />
+    <Parameter Name="SelectQuery" Type="nvarchar" Mode="In" />
+    <Parameter Name="CreatedBy" Type="int" Mode="In" />
+    <Parameter Name="CreatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="UpdateBy" Type="int" Mode="In" />
+    <Parameter Name="UpdatedDate" Type="datetime" Mode="In" />
+    <Parameter Name="IsActive" Type="bit" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <EntityContainer Name="hgscholarshipModelStoreContainer">
+    <EntitySet Name="BankDetail" EntityType="Self.BankDetail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="document" EntityType="Self.document" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="documentType" EntityType="Self.documentType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FAQ" EntityType="Self.FAQ" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_City" EntityType="Self.MST_City" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Collage" EntityType="Self.MST_Collage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Course" EntityType="Self.MST_Course" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_District" EntityType="Self.MST_District" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Education" EntityType="Self.MST_Education" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Family" EntityType="Self.MST_Family" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Language" EntityType="Self.MST_Language" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Occupation" EntityType="Self.MST_Occupation" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Query" EntityType="Self.MST_Query" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Religion" EntityType="Self.MST_Religion" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Role" EntityType="Self.MST_Role" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_scholarships" EntityType="Self.MST_scholarships" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_scholarshipsEnroll" EntityType="Self.MST_scholarshipsEnroll" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_scholarshipsTransation" EntityType="Self.MST_scholarshipsTransation" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_State" EntityType="Self.MST_State" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_Status" EntityType="Self.MST_Status" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_StudentLogin" EntityType="Self.MST_StudentLogin" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_User" EntityType="Self.MST_User" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MST_UserQuery" EntityType="Self.MST_UserQuery" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Student" EntityType="Self.Student" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_BankDetail_Student" Association="Self.FK_BankDetail_Student">
+      <End Role="Student" EntitySet="Student" />
+      <End Role="BankDetail" EntitySet="BankDetail" />
+    </AssociationSet>
+    <AssociationSet Name="FK_document_documentType" Association="Self.FK_document_documentType">
+      <End Role="documentType" EntitySet="documentType" />
+      <End Role="document" EntitySet="document" />
+    </AssociationSet>
+    <AssociationSet Name="FK_document_Student" Association="Self.FK_document_Student">
+      <End Role="Student" EntitySet="Student" />
+      <End Role="document" EntitySet="document" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_City_MST_District" Association="Self.FK_MST_City_MST_District">
+      <End Role="MST_District" EntitySet="MST_District" />
+      <End Role="MST_City" EntitySet="MST_City" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_City_MST_State" Association="Self.FK_MST_City_MST_State">
+      <End Role="MST_State" EntitySet="MST_State" />
+      <End Role="MST_City" EntitySet="MST_City" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_District_MST_State" Association="Self.FK_MST_District_MST_State">
+      <End Role="MST_State" EntitySet="MST_State" />
+      <End Role="MST_District" EntitySet="MST_District" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Education_MST_Course" Association="Self.FK_MST_Education_MST_Course">
+      <End Role="MST_Course" EntitySet="MST_Course" />
+      <End Role="MST_Education" EntitySet="MST_Education" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Education_MST_Course1" Association="Self.FK_MST_Education_MST_Course1">
+      <End Role="MST_Course" EntitySet="MST_Course" />
+      <End Role="MST_Education" EntitySet="MST_Education" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Education_Student" Association="Self.FK_MST_Education_Student">
+      <End Role="Student" EntitySet="Student" />
+      <End Role="MST_Education" EntitySet="MST_Education" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Family_MST_Occupation" Association="Self.FK_MST_Family_MST_Occupation">
+      <End Role="MST_Occupation" EntitySet="MST_Occupation" />
+      <End Role="MST_Family" EntitySet="MST_Family" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Family_Student" Association="Self.FK_MST_Family_Student">
+      <End Role="Student" EntitySet="Student" />
+      <End Role="MST_Family" EntitySet="MST_Family" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_scholarshipsEnroll_MST_scholarships" Association="Self.FK_MST_scholarshipsEnroll_MST_scholarships">
+      <End Role="MST_scholarships" EntitySet="MST_scholarships" />
+      <End Role="MST_scholarshipsEnroll" EntitySet="MST_scholarshipsEnroll" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_scholarshipsEnroll_Student" Association="Self.FK_MST_scholarshipsEnroll_Student">
+      <End Role="Student" EntitySet="Student" />
+      <End Role="MST_scholarshipsEnroll" EntitySet="MST_scholarshipsEnroll" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_StudentLogin_MST_Collage" Association="Self.FK_MST_StudentLogin_MST_Collage">
+      <End Role="MST_Collage" EntitySet="MST_Collage" />
+      <End Role="MST_StudentLogin" EntitySet="MST_StudentLogin" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_User_MST_Role" Association="Self.FK_MST_User_MST_Role">
+      <End Role="MST_Role" EntitySet="MST_Role" />
+      <End Role="MST_User" EntitySet="MST_User" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_UserQuery_MST_Query" Association="Self.FK_MST_UserQuery_MST_Query">
+      <End Role="MST_Query" EntitySet="MST_Query" />
+      <End Role="MST_UserQuery" EntitySet="MST_UserQuery" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_City" Association="Self.FK_Student_MST_City">
+      <End Role="MST_City" EntitySet="MST_City" />
+      <End Role="Student" EntitySet="Student" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_Collage" Association="Self.FK_Student_MST_Collage">
+      <End Role="MST_Collage" EntitySet="MST_Collage" />
+      <End Role="Student" EntitySet="Student" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_District" Association="Self.FK_Student_MST_District">
+      <End Role="MST_District" EntitySet="MST_District" />
+      <End Role="Student" EntitySet="Student" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_Language" Association="Self.FK_Student_MST_Language">
+      <End Role="MST_Language" EntitySet="MST_Language" />
+      <End Role="Student" EntitySet="Student" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_Religion" Association="Self.FK_Student_MST_Religion">
+      <End Role="MST_Religion" EntitySet="MST_Religion" />
+      <End Role="Student" EntitySet="Student" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_State" Association="Self.FK_Student_MST_State">
+      <End Role="MST_State" EntitySet="MST_State" />
+      <End Role="Student" EntitySet="Student" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

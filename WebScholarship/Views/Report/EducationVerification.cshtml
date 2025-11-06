@@ -1,0 +1,61 @@
+﻿@model WebScholarship.Student
+@{
+    ViewBag.Title = "EducationVerification";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="section renderb">
+    <div class="row">
+        <div class="col-12">
+            <div class="card recent-sales overflow-auto">
+                <div class="filter" style="right:23px;">
+                    @*<button type="button" class="btn btn-primary"><i class="bi bi-star me-1"></i> With Text</button>*@
+                    <a class="btn btn-danger" href="@Url.Action("StudentList","Report")">Cancel</a>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Education Record</h5>
+
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th colspan="4">Present Academic Record</th>
+                                <th colspan="5">PREVIOUS ACADEMIC RECORD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>College/School Name</td>
+                                <td>Class</td>
+                                <td>Course</td>
+                                <td>Year of Study</td>
+                                <td>College/School Name</td>
+                                <td>Class</td>
+                                <td>Course</td>
+                                <td>Year of Study</td>
+                                <td>%/CGPA </td>
+                            </tr>
+                            <tr>
+                                <td>@Model.Collage_SchoolName_P</td>
+                                <td>@Model.Class_P</td>
+                                <td>@Model.Course_P</td>
+                                <td>@Model.StudyYear</td>
+                                <td>@Model.Collage_SchoolName</td>
+                                <td>@Model.Class</td>
+                                <td>@Model.Course</td>
+                                <td>@Model.PassingYear</td>
+                                <td>@Model.CGPA</td>
+                            </tr>
+                          
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+

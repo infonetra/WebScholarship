@@ -1,0 +1,1233 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="hgscholarshipModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="FAQ">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Question" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Answer" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="MST_City">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="City_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="State_ID" Type="Int32" />
+    <Property Name="District_ID" Type="Int32" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_District" Relationship="Self.FK_MST_City_MST_District" FromRole="MST_City" ToRole="MST_District" />
+    <NavigationProperty Name="MST_State" Relationship="Self.FK_MST_City_MST_State" FromRole="MST_City" ToRole="MST_State" />
+    <NavigationProperty Name="Students" Relationship="hgscholarshipModel.FK_Student_MST_City" FromRole="MST_City" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_Course">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Course" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Education" Relationship="hgscholarshipModel.FK_MST_Education_MST_Course" FromRole="MST_Course" ToRole="MST_Education" />
+    <NavigationProperty Name="MST_Education1" Relationship="hgscholarshipModel.FK_MST_Education_MST_Course1" FromRole="MST_Course" ToRole="MST_Education" />
+  </EntityType>
+  <EntityType Name="MST_District">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="District_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="StateID" Type="Int32" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_City" Relationship="Self.FK_MST_City_MST_District" FromRole="MST_District" ToRole="MST_City" />
+    <NavigationProperty Name="MST_State" Relationship="Self.FK_MST_District_MST_State" FromRole="MST_District" ToRole="MST_State" />
+    <NavigationProperty Name="Students" Relationship="hgscholarshipModel.FK_Student_MST_District" FromRole="MST_District" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_Family">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Relation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="OccupationID" Type="Int32" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MobileNo" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+    <Property Name="AlternateNo" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+    <Property Name="StudentID" Type="Int32" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Occupation" Relationship="Self.FK_MST_Family_MST_Occupation" FromRole="MST_Family" ToRole="MST_Occupation" />
+    <NavigationProperty Name="Student" Relationship="hgscholarshipModel.FK_MST_Family_Student" FromRole="MST_Family" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_Language">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Language" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="Students" Relationship="hgscholarshipModel.FK_Student_MST_Language" FromRole="MST_Language" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_Occupation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Occupation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Family" Relationship="Self.FK_MST_Family_MST_Occupation" FromRole="MST_Occupation" ToRole="MST_Family" />
+  </EntityType>
+  <EntityType Name="MST_Query">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Query" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_UserQuery" Relationship="hgscholarshipModel.FK_MST_UserQuery_MST_Query" FromRole="MST_Query" ToRole="MST_UserQuery" />
+  </EntityType>
+  <EntityType Name="MST_Religion">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Religion_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="Students" Relationship="hgscholarshipModel.FK_Student_MST_Religion" FromRole="MST_Religion" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_Role">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_User" Relationship="Self.FK_MST_User_MST_Role" FromRole="MST_Role" ToRole="MST_User" />
+  </EntityType>
+  <EntityType Name="MST_scholarshipsEnroll">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="scholarshipID" Type="Int32" />
+    <Property Name="Studentid" Type="Int32" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Status" Relationship="Self.FK_MST_scholarshipsEnroll_MST_Status" FromRole="MST_scholarshipsEnroll" ToRole="MST_Status" />
+    <NavigationProperty Name="MST_scholarshipsTransation" Relationship="hgscholarshipModel.FK_MST_scholarshipsTransation_MST_scholarshipsEnroll" FromRole="MST_scholarshipsEnroll" ToRole="MST_scholarshipsTransation" />
+    <NavigationProperty Name="MST_scholarships" Relationship="hgscholarshipModel.FK_MST_scholarshipsEnroll_MST_scholarships" FromRole="MST_scholarshipsEnroll" ToRole="MST_scholarships" />
+    <NavigationProperty Name="Student" Relationship="hgscholarshipModel.FK_MST_scholarshipsEnroll_Student" FromRole="MST_scholarshipsEnroll" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_State">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="State_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_City" Relationship="Self.FK_MST_City_MST_State" FromRole="MST_State" ToRole="MST_City" />
+    <NavigationProperty Name="MST_District" Relationship="Self.FK_MST_District_MST_State" FromRole="MST_State" ToRole="MST_District" />
+    <NavigationProperty Name="Students" Relationship="hgscholarshipModel.FK_Student_MST_State" FromRole="MST_State" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_Status">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_scholarshipsEnroll" Relationship="Self.FK_MST_scholarshipsEnroll_MST_Status" FromRole="MST_Status" ToRole="MST_scholarshipsEnroll" />
+  </EntityType>
+  <EntityType Name="MST_User">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+    <Property Name="EmailId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsPasswordUpdate" Type="Boolean" />
+    <Property Name="RoleID" Type="Int32" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Role" Relationship="Self.FK_MST_User_MST_Role" FromRole="MST_User" ToRole="MST_Role" />
+  </EntityType>
+  <Association Name="FK_MST_City_MST_District">
+    <End Role="MST_District" Type="Self.MST_District" Multiplicity="0..1" />
+    <End Role="MST_City" Type="Self.MST_City" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_District">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_City">
+        <PropertyRef Name="District_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_City_MST_State">
+    <End Role="MST_State" Type="Self.MST_State" Multiplicity="0..1" />
+    <End Role="MST_City" Type="Self.MST_City" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_State">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_City">
+        <PropertyRef Name="State_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_District_MST_State">
+    <End Role="MST_State" Type="Self.MST_State" Multiplicity="0..1" />
+    <End Role="MST_District" Type="Self.MST_District" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_State">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_District">
+        <PropertyRef Name="StateID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Family_MST_Occupation">
+    <End Role="MST_Occupation" Type="Self.MST_Occupation" Multiplicity="0..1" />
+    <End Role="MST_Family" Type="Self.MST_Family" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Occupation">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Family">
+        <PropertyRef Name="OccupationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_User_MST_Role">
+    <End Role="MST_Role" Type="Self.MST_Role" Multiplicity="0..1" />
+    <End Role="MST_User" Type="Self.MST_User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Role">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_User">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_scholarshipsEnroll_MST_Status">
+    <End Role="MST_Status" Type="Self.MST_Status" Multiplicity="0..1" />
+    <End Role="MST_scholarshipsEnroll" Type="Self.MST_scholarshipsEnroll" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Status">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_scholarshipsEnroll">
+        <PropertyRef Name="Status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="hgscholarshipEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="FAQs" EntityType="Self.FAQ" />
+    <EntitySet Name="MST_City" EntityType="Self.MST_City" />
+    <EntitySet Name="MST_Course" EntityType="Self.MST_Course" />
+    <EntitySet Name="MST_District" EntityType="Self.MST_District" />
+    <EntitySet Name="MST_Family" EntityType="Self.MST_Family" />
+    <EntitySet Name="MST_Language" EntityType="Self.MST_Language" />
+    <EntitySet Name="MST_Occupation" EntityType="Self.MST_Occupation" />
+    <EntitySet Name="MST_Query" EntityType="Self.MST_Query" />
+    <EntitySet Name="MST_Religion" EntityType="Self.MST_Religion" />
+    <EntitySet Name="MST_Role" EntityType="Self.MST_Role" />
+    <EntitySet Name="MST_scholarshipsEnroll" EntityType="Self.MST_scholarshipsEnroll" />
+    <EntitySet Name="MST_State" EntityType="Self.MST_State" />
+    <EntitySet Name="MST_Status" EntityType="Self.MST_Status" />
+    <EntitySet Name="MST_User" EntityType="Self.MST_User" />
+    <AssociationSet Name="FK_MST_City_MST_District" Association="Self.FK_MST_City_MST_District">
+      <End Role="MST_District" EntitySet="MST_District" />
+      <End Role="MST_City" EntitySet="MST_City" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_City_MST_State" Association="Self.FK_MST_City_MST_State">
+      <End Role="MST_State" EntitySet="MST_State" />
+      <End Role="MST_City" EntitySet="MST_City" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_District_MST_State" Association="Self.FK_MST_District_MST_State">
+      <End Role="MST_State" EntitySet="MST_State" />
+      <End Role="MST_District" EntitySet="MST_District" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Family_MST_Occupation" Association="Self.FK_MST_Family_MST_Occupation">
+      <End Role="MST_Occupation" EntitySet="MST_Occupation" />
+      <End Role="MST_Family" EntitySet="MST_Family" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_User_MST_Role" Association="Self.FK_MST_User_MST_Role">
+      <End Role="MST_Role" EntitySet="MST_Role" />
+      <End Role="MST_User" EntitySet="MST_User" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_scholarshipsEnroll_MST_Status" Association="Self.FK_MST_scholarshipsEnroll_MST_Status">
+      <End Role="MST_Status" EntitySet="MST_Status" />
+      <End Role="MST_scholarshipsEnroll" EntitySet="MST_scholarshipsEnroll" />
+    </AssociationSet>
+    <FunctionImport Name="spMST_City" ReturnType="Collection(hgscholarshipModel.spMST_City_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="City_Name" Mode="In" Type="String" />
+      <Parameter Name="State_ID" Mode="In" Type="Int32" />
+      <Parameter Name="District_ID" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Course" ReturnType="Collection(hgscholarshipModel.spMST_Course_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Course" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_District" ReturnType="Collection(hgscholarshipModel.spMST_District_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="District_Name" Mode="In" Type="String" />
+      <Parameter Name="StateID" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Education" ReturnType="Collection(hgscholarshipModel.spMST_Education_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Collage_SchoolName" Mode="In" Type="String" />
+      <Parameter Name="Course" Mode="In" Type="Int32" />
+      <Parameter Name="StudentID" Mode="In" Type="Int32" />
+      <Parameter Name="CGPA" Mode="In" Type="String" />
+      <Parameter Name="PassingYear" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Family" ReturnType="Collection(hgscholarshipModel.spMST_Family_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Relation" Mode="In" Type="String" />
+      <Parameter Name="Name" Mode="In" Type="String" />
+      <Parameter Name="OccupationID" Mode="In" Type="Int32" />
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="MobileNo" Mode="In" Type="String" />
+      <Parameter Name="AlternateNo" Mode="In" Type="String" />
+      <Parameter Name="StudentID" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_FAQ" ReturnType="Collection(hgscholarshipModel.spMST_FAQ_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Question" Mode="In" Type="String" />
+      <Parameter Name="Answer" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Language" ReturnType="Collection(hgscholarshipModel.spMST_Language_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Language" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Occupation" ReturnType="Collection(hgscholarshipModel.spMST_Occupation_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Occupation" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Query" ReturnType="Collection(hgscholarshipModel.spMST_Query_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Query" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Religion" ReturnType="Collection(hgscholarshipModel.spMST_Religion_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Religion_Name" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Role" ReturnType="Collection(hgscholarshipModel.spMST_Role_Result)">
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_scholarships" ReturnType="Collection(hgscholarshipModel.spMST_scholarships_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="scholarship" Mode="In" Type="String" />
+      <Parameter Name="Year" Mode="In" Type="String" />
+      <Parameter Name="Description" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_State" ReturnType="Collection(hgscholarshipModel.spMST_State_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="State_Name" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Status" ReturnType="Collection(hgscholarshipModel.spMST_Status_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Name" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_USER" ReturnType="Collection(hgscholarshipModel.spMST_USER_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="UserName" Mode="In" Type="String" />
+      <Parameter Name="Password" Mode="In" Type="String" />
+      <Parameter Name="MobileNo" Mode="In" Type="String" />
+      <Parameter Name="EmailId" Mode="In" Type="String" />
+      <Parameter Name="IsPasswordUpdate" Mode="In" Type="Boolean" />
+      <Parameter Name="RoleID" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_UserQuery" ReturnType="Collection(hgscholarshipModel.spMST_UserQuery_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="Name" Mode="In" Type="String" />
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="MobileNo" Mode="In" Type="String" />
+      <Parameter Name="SelectQuery" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="Int32" />
+      <Parameter Name="CreatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="UpdateBy" Mode="In" Type="Int32" />
+      <Parameter Name="UpdatedDate" Mode="In" Type="DateTime" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <EntitySet Name="MST_StudentLogin" EntityType="hgscholarshipModel.MST_StudentLogin" />
+    <FunctionImport Name="spMST_StudentRegistor">
+      <Parameter Name="UserName" Mode="In" Type="String" />
+      <Parameter Name="Password" Mode="In" Type="String" />
+      <Parameter Name="MobileNo" Mode="In" Type="String" />
+      <Parameter Name="EmailId" Mode="In" Type="String" />
+      <Parameter Name="CollegeID" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spAuthenticateStudent" ReturnType="Collection(hgscholarshipModel.spAuthenticateStudent_Result)">
+      <Parameter Name="Username" Mode="In" Type="String" />
+      <Parameter Name="Password" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="MST_Collage" EntityType="hgscholarshipModel.MST_Collage" />
+    <AssociationSet Name="FK_MST_StudentLogin_MST_Collage" Association="hgscholarshipModel.FK_MST_StudentLogin_MST_Collage">
+      <End Role="MST_Collage" EntitySet="MST_Collage" />
+      <End Role="MST_StudentLogin" EntitySet="MST_StudentLogin" />
+    </AssociationSet>
+    <FunctionImport Name="spAuthenticateUser" ReturnType="Collection(hgscholarshipModel.spAuthenticateUser_Result)">
+      <Parameter Name="Username" Mode="In" Type="String" />
+      <Parameter Name="Password" Mode="In" Type="String" />
+      <Parameter Name="RoleID" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="spMST_Collage" ReturnType="Collection(hgscholarshipModel.spMST_Collage_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+      <Parameter Name="CollageName" Mode="In" Type="String" />
+      <Parameter Name="UserName" Mode="In" Type="String" />
+      <Parameter Name="Password" Mode="In" Type="String" />
+      <Parameter Name="Location" Mode="In" Type="String" />
+      <Parameter Name="MobileNo" Mode="In" Type="String" />
+      <Parameter Name="EmailID" Mode="In" Type="String" />
+      <Parameter Name="ActionBy" Mode="In" Type="Int32" />
+      <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+      <Parameter Name="TYPE" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <EntitySet Name="MST_scholarshipsTransation" EntityType="hgscholarshipModel.MST_scholarshipsTransation" />
+    <AssociationSet Name="FK_MST_scholarshipsTransation_MST_scholarshipsEnroll" Association="hgscholarshipModel.FK_MST_scholarshipsTransation_MST_scholarshipsEnroll">
+      <End Role="MST_scholarshipsEnroll" EntitySet="MST_scholarshipsEnroll" />
+      <End Role="MST_scholarshipsTransation" EntitySet="MST_scholarshipsTransation" />
+    </AssociationSet>
+    <EntitySet Name="MST_UserQuery" EntityType="hgscholarshipModel.MST_UserQuery" />
+    <AssociationSet Name="FK_MST_UserQuery_MST_Query" Association="hgscholarshipModel.FK_MST_UserQuery_MST_Query">
+      <End Role="MST_Query" EntitySet="MST_Query" />
+      <End Role="MST_UserQuery" EntitySet="MST_UserQuery" />
+    </AssociationSet>
+    <EntitySet Name="documents" EntityType="hgscholarshipModel.document" />
+    <EntitySet Name="documentTypes" EntityType="hgscholarshipModel.documentType" />
+    <AssociationSet Name="FK_document_documentType" Association="hgscholarshipModel.FK_document_documentType">
+      <End Role="documentType" EntitySet="documentTypes" />
+      <End Role="document" EntitySet="documents" />
+    </AssociationSet>
+    <EntitySet Name="BankDetails" EntityType="hgscholarshipModel.BankDetail" />
+    <EntitySet Name="MST_Education" EntityType="hgscholarshipModel.MST_Education" />
+    <AssociationSet Name="FK_MST_Education_MST_Course" Association="hgscholarshipModel.FK_MST_Education_MST_Course">
+      <End Role="MST_Course" EntitySet="MST_Course" />
+      <End Role="MST_Education" EntitySet="MST_Education" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Education_MST_Course1" Association="hgscholarshipModel.FK_MST_Education_MST_Course1">
+      <End Role="MST_Course" EntitySet="MST_Course" />
+      <End Role="MST_Education" EntitySet="MST_Education" />
+    </AssociationSet>
+    <EntitySet Name="MST_scholarships" EntityType="hgscholarshipModel.MST_scholarships" />
+    <AssociationSet Name="FK_MST_scholarshipsEnroll_MST_scholarships" Association="hgscholarshipModel.FK_MST_scholarshipsEnroll_MST_scholarships">
+      <End Role="MST_scholarships" EntitySet="MST_scholarships" />
+      <End Role="MST_scholarshipsEnroll" EntitySet="MST_scholarshipsEnroll" />
+    </AssociationSet>
+    <EntitySet Name="Students" EntityType="hgscholarshipModel.Student" />
+    <AssociationSet Name="FK_BankDetail_Student" Association="hgscholarshipModel.FK_BankDetail_Student">
+      <End Role="Student" EntitySet="Students" />
+      <End Role="BankDetail" EntitySet="BankDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_document_Student" Association="hgscholarshipModel.FK_document_Student">
+      <End Role="Student" EntitySet="Students" />
+      <End Role="document" EntitySet="documents" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_City" Association="hgscholarshipModel.FK_Student_MST_City">
+      <End Role="MST_City" EntitySet="MST_City" />
+      <End Role="Student" EntitySet="Students" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_Collage" Association="hgscholarshipModel.FK_Student_MST_Collage">
+      <End Role="MST_Collage" EntitySet="MST_Collage" />
+      <End Role="Student" EntitySet="Students" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_District" Association="hgscholarshipModel.FK_Student_MST_District">
+      <End Role="MST_District" EntitySet="MST_District" />
+      <End Role="Student" EntitySet="Students" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Education_Student" Association="hgscholarshipModel.FK_MST_Education_Student">
+      <End Role="Student" EntitySet="Students" />
+      <End Role="MST_Education" EntitySet="MST_Education" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_Family_Student" Association="hgscholarshipModel.FK_MST_Family_Student">
+      <End Role="Student" EntitySet="Students" />
+      <End Role="MST_Family" EntitySet="MST_Family" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_Language" Association="hgscholarshipModel.FK_Student_MST_Language">
+      <End Role="MST_Language" EntitySet="MST_Language" />
+      <End Role="Student" EntitySet="Students" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_Religion" Association="hgscholarshipModel.FK_Student_MST_Religion">
+      <End Role="MST_Religion" EntitySet="MST_Religion" />
+      <End Role="Student" EntitySet="Students" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MST_scholarshipsEnroll_Student" Association="hgscholarshipModel.FK_MST_scholarshipsEnroll_Student">
+      <End Role="Student" EntitySet="Students" />
+      <End Role="MST_scholarshipsEnroll" EntitySet="MST_scholarshipsEnroll" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Student_MST_State" Association="hgscholarshipModel.FK_Student_MST_State">
+      <End Role="MST_State" EntitySet="MST_State" />
+      <End Role="Student" EntitySet="Students" />
+    </AssociationSet>
+  </EntityContainer>
+  <ComplexType Name="spMST_City_Result">
+    <Property Type="String" Name="City_Name" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="State_ID" Nullable="true" />
+    <Property Type="Int32" Name="District_ID" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Course_Result">
+    <Property Type="String" Name="Course" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_District_Result">
+    <Property Type="String" Name="District_Name" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="StateID" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Education_Result">
+    <Property Type="String" Name="Collage_SchoolName" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="Course" Nullable="true" />
+    <Property Type="Int32" Name="StudentID" Nullable="true" />
+    <Property Type="String" Name="CGPA" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="PassingYear" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Family_Result">
+    <Property Type="String" Name="Relation" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Name" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="OccupationID" Nullable="true" />
+    <Property Type="String" Name="Email" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="13" />
+    <Property Type="String" Name="AlternateNo" Nullable="true" MaxLength="13" />
+    <Property Type="Int32" Name="StudentID" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_FAQ_Result">
+    <Property Type="String" Name="Question" Nullable="true" />
+    <Property Type="String" Name="Answer" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Language_Result">
+    <Property Type="String" Name="Language" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Occupation_Result">
+    <Property Type="String" Name="Occupation" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Query_Result">
+    <Property Type="String" Name="Query" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Religion_Result">
+    <Property Type="String" Name="Religion_Name" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Role_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Role" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_scholarships_Result">
+    <Property Type="String" Name="scholarship" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Year" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Description" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_State_Result">
+    <Property Type="String" Name="State_Name" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_Status_Result">
+    <Property Type="String" Name="Name" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_USER_Result">
+    <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+    <Property Type="Binary" Name="Password" Nullable="true" />
+    <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="13" />
+    <Property Type="String" Name="EmailId" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="IsPasswordUpdate" Nullable="true" />
+    <Property Type="Int32" Name="RoleID" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="spMST_UserQuery_Result">
+    <Property Type="String" Name="Name" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Email" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="13" />
+    <Property Type="String" Name="SelectQuery" Nullable="true" MaxLength="100" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="MST_StudentLogin">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CollegeID" Type="Int32" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+    <Property Name="EmailId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsApprove" Type="Boolean" />
+    <Property Name="ApproveBy" Type="Int32" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Collage" Relationship="hgscholarshipModel.FK_MST_StudentLogin_MST_Collage" FromRole="MST_StudentLogin" ToRole="MST_Collage" />
+  </EntityType>
+  <ComplexType Name="spAuthenticateStudent_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="CollegeID" Nullable="true" />
+    <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+    <Property Type="Binary" Name="Password" Nullable="true" />
+    <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="13" />
+    <Property Type="String" Name="EmailId" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="IsApprove" Nullable="true" />
+    <Property Type="Int32" Name="ApproveBy" Nullable="true" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="MST_Collage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CollageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="password" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Courseoffered" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="MobileNo" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+    <Property Name="EmailID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_StudentLogin" Relationship="hgscholarshipModel.FK_MST_StudentLogin_MST_Collage" FromRole="MST_Collage" ToRole="MST_StudentLogin" />
+    <NavigationProperty Name="Students" Relationship="hgscholarshipModel.FK_Student_MST_Collage" FromRole="MST_Collage" ToRole="Student" />
+  </EntityType>
+  <Association Name="FK_MST_StudentLogin_MST_Collage">
+    <End Type="hgscholarshipModel.MST_Collage" Role="MST_Collage" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_StudentLogin" Role="MST_StudentLogin" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Collage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_StudentLogin">
+        <PropertyRef Name="CollegeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <ComplexType Name="spAuthenticateUser_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="RoleID" Nullable="true" />
+    <Property Type="String" Name="Role" Nullable="true" MaxLength="50" />
+  </ComplexType>
+  <ComplexType Name="spMST_Collage_Result">
+    <Property Type="String" Name="CollageName" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="UserName" Nullable="true" MaxLength="50" />
+    <Property Type="Binary" Name="Password" Nullable="true" />
+    <Property Type="String" Name="Location" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="MobileNo" Nullable="true" MaxLength="13" />
+    <Property Type="String" Name="EmailID" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="CreatedBy" Nullable="true" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+    <Property Type="Int32" Name="UpdateBy" Nullable="true" />
+    <Property Type="DateTime" Name="UpdatedDate" Nullable="true" Precision="23" />
+    <Property Type="Boolean" Name="IsActive" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="MST_scholarshipsTransation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ScholarshipsEnrollID" Type="Int32" />
+    <Property Name="TransationID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Attachement" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DebitDate" Type="DateTime" Precision="3" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_scholarshipsEnroll" Relationship="hgscholarshipModel.FK_MST_scholarshipsTransation_MST_scholarshipsEnroll" FromRole="MST_scholarshipsTransation" ToRole="MST_scholarshipsEnroll" />
+  </EntityType>
+  <Association Name="FK_MST_scholarshipsTransation_MST_scholarshipsEnroll">
+    <End Type="hgscholarshipModel.MST_scholarshipsEnroll" Role="MST_scholarshipsEnroll" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_scholarshipsTransation" Role="MST_scholarshipsTransation" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_scholarshipsEnroll">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_scholarshipsTransation">
+        <PropertyRef Name="ScholarshipsEnrollID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="MST_UserQuery">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MobileNo" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+    <Property Name="SelectQuery" Type="Int32" />
+    <Property Name="Subject" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Query" Relationship="hgscholarshipModel.FK_MST_UserQuery_MST_Query" FromRole="MST_UserQuery" ToRole="MST_Query" />
+  </EntityType>
+  <Association Name="FK_MST_UserQuery_MST_Query">
+    <End Type="hgscholarshipModel.MST_Query" Role="MST_Query" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_UserQuery" Role="MST_UserQuery" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Query">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_UserQuery">
+        <PropertyRef Name="SelectQuery" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="document">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Did" Type="Int32" />
+    <Property Name="StudentId" Type="Int32" />
+    <Property Name="DocumentPath" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CraeteBy" Type="Int32" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="documentType" Relationship="hgscholarshipModel.FK_document_documentType" FromRole="document" ToRole="documentType" />
+    <NavigationProperty Name="Student" Relationship="hgscholarshipModel.FK_document_Student" FromRole="document" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="documentType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="documents" Relationship="hgscholarshipModel.FK_document_documentType" FromRole="documentType" ToRole="document" />
+  </EntityType>
+  <Association Name="FK_document_documentType">
+    <End Type="hgscholarshipModel.documentType" Role="documentType" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.document" Role="document" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="documentType">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="document">
+        <PropertyRef Name="Did" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="BankDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StudentID" Type="Int32" />
+    <Property Name="BankName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IFSCCODE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ACCOUNTNO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BANKDOCUMENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreateBy" Type="Int32" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Student" Relationship="hgscholarshipModel.FK_BankDetail_Student" FromRole="BankDetail" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="MST_Education">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Collage_SchoolName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Course" Type="Int32" />
+    <Property Name="StudentID" Type="Int32" />
+    <Property Name="CGPA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PassingYear" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Collage_SchoolName_P" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Class_P" Type="Int32" />
+    <Property Name="Course_P" Type="Int32" />
+    <Property Name="StudyYear" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_Course" Relationship="hgscholarshipModel.FK_MST_Education_MST_Course" FromRole="MST_Education" ToRole="MST_Course" />
+    <NavigationProperty Name="MST_Course1" Relationship="hgscholarshipModel.FK_MST_Education_MST_Course1" FromRole="MST_Education" ToRole="MST_Course" />
+    <Property Name="IsEducation" Type="Boolean" />
+    <NavigationProperty Name="Student" Relationship="hgscholarshipModel.FK_MST_Education_Student" FromRole="MST_Education" ToRole="Student" />
+  </EntityType>
+  <Association Name="FK_MST_Education_MST_Course">
+    <End Type="hgscholarshipModel.MST_Course" Role="MST_Course" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_Education" Role="MST_Education" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Course">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Education">
+        <PropertyRef Name="Course" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Education_MST_Course1">
+    <End Type="hgscholarshipModel.MST_Course" Role="MST_Course" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_Education" Role="MST_Education" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Course">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Education">
+        <PropertyRef Name="Course_P" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="MST_scholarships">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="scholarship" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Year" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="MST_scholarshipsEnroll" Relationship="hgscholarshipModel.FK_MST_scholarshipsEnroll_MST_scholarships" FromRole="MST_scholarships" ToRole="MST_scholarshipsEnroll" />
+  </EntityType>
+  <Association Name="FK_MST_scholarshipsEnroll_MST_scholarships">
+    <End Type="hgscholarshipModel.MST_scholarships" Role="MST_scholarships" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_scholarshipsEnroll" Role="MST_scholarshipsEnroll" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_scholarships">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_scholarshipsEnroll">
+        <PropertyRef Name="scholarshipID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Student">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ApplicationID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="StudentID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Mobile" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="PwdS" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="ProfileDoc" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="IsApprove" Type="Boolean" />
+    <Property Name="ApproveBy" Type="Int32" />
+    <Property Name="IsReject" Type="Boolean" />
+    <Property Name="RejectBy" Type="Int32" />
+    <Property Name="State" Type="Int32" />
+    <Property Name="District" Type="Int32" />
+    <Property Name="City" Type="Int32" />
+    <Property Name="Address" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Pincode" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="AnnualFamilyIncome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="LanguageId" Type="Int32" />
+    <Property Name="DOB" Type="DateTime" Precision="3" />
+    <Property Name="AadharNo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="PanNo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Photo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Collage" Type="Int32" />
+    <Property Name="Religion" Type="Int32" />
+    <Property Name="Gender" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IsRegistration" Type="Boolean" />
+    <Property Name="Collage_SchoolName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Course" Type="Int32" />
+    <Property Name="CGPA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PassingYear" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Collage_SchoolName_P" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Class_P" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Course_P" Type="Int32" />
+    <Property Name="StudyYear" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsEducation" Type="Boolean" />
+    <Property Name="BankName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IFSCCODE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ACCOUNTNO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BANKDOCUMENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="IsBank" Type="Boolean" />
+    <Property Name="IsDocument" Type="Boolean" />
+    <Property Name="IsFamily" Type="Boolean" />
+    <Property Name="CreatedBy" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="UpdateBy" Type="Int32" />
+    <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="Status" Type="Int32" />
+    <NavigationProperty Name="BankDetails" Relationship="hgscholarshipModel.FK_BankDetail_Student" FromRole="Student" ToRole="BankDetail" />
+    <NavigationProperty Name="documents" Relationship="hgscholarshipModel.FK_document_Student" FromRole="Student" ToRole="document" />
+    <NavigationProperty Name="MST_City" Relationship="hgscholarshipModel.FK_Student_MST_City" FromRole="Student" ToRole="MST_City" />
+    <NavigationProperty Name="MST_Collage" Relationship="hgscholarshipModel.FK_Student_MST_Collage" FromRole="Student" ToRole="MST_Collage" />
+    <NavigationProperty Name="MST_District" Relationship="hgscholarshipModel.FK_Student_MST_District" FromRole="Student" ToRole="MST_District" />
+    <NavigationProperty Name="MST_Education" Relationship="hgscholarshipModel.FK_MST_Education_Student" FromRole="Student" ToRole="MST_Education" />
+    <NavigationProperty Name="MST_Family" Relationship="hgscholarshipModel.FK_MST_Family_Student" FromRole="Student" ToRole="MST_Family" />
+    <NavigationProperty Name="MST_Language" Relationship="hgscholarshipModel.FK_Student_MST_Language" FromRole="Student" ToRole="MST_Language" />
+    <NavigationProperty Name="MST_Religion" Relationship="hgscholarshipModel.FK_Student_MST_Religion" FromRole="Student" ToRole="MST_Religion" />
+    <NavigationProperty Name="MST_scholarshipsEnroll" Relationship="hgscholarshipModel.FK_MST_scholarshipsEnroll_Student" FromRole="Student" ToRole="MST_scholarshipsEnroll" />
+    <NavigationProperty Name="MST_State" Relationship="hgscholarshipModel.FK_Student_MST_State" FromRole="Student" ToRole="MST_State" />
+  </EntityType>
+  <Association Name="FK_BankDetail_Student">
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.BankDetail" Role="BankDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="BankDetail">
+        <PropertyRef Name="StudentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_document_Student">
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.document" Role="document" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="document">
+        <PropertyRef Name="StudentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_City">
+    <End Type="hgscholarshipModel.MST_City" Role="MST_City" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_City">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="City" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_Collage">
+    <End Type="hgscholarshipModel.MST_Collage" Role="MST_Collage" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Collage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="Collage" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_District">
+    <End Type="hgscholarshipModel.MST_District" Role="MST_District" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_District">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="District" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Education_Student">
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_Education" Role="MST_Education" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Education">
+        <PropertyRef Name="StudentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_Family_Student">
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_Family" Role="MST_Family" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_Family">
+        <PropertyRef Name="StudentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_Language">
+    <End Type="hgscholarshipModel.MST_Language" Role="MST_Language" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Language">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="LanguageId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_Religion">
+    <End Type="hgscholarshipModel.MST_Religion" Role="MST_Religion" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_Religion">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="Religion" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MST_scholarshipsEnroll_Student">
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.MST_scholarshipsEnroll" Role="MST_scholarshipsEnroll" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MST_scholarshipsEnroll">
+        <PropertyRef Name="Studentid" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Student_MST_State">
+    <End Type="hgscholarshipModel.MST_State" Role="MST_State" Multiplicity="0..1" />
+    <End Type="hgscholarshipModel.Student" Role="Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MST_State">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="State" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

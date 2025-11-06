@@ -1,0 +1,44 @@
+﻿@model WebScholarship.Student
+@{
+    ViewBag.Title = "BankVerification";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="section renderb">
+    <div class="row">   
+        <div class="col-12">
+            <div class="card recent-sales overflow-auto">
+                <div class="filter" style="right:23px;">
+                    @*<button type="button" class="btn btn-primary"><i class="bi bi-star me-1"></i> With Text</button>*@
+                    <a class="btn btn-danger" href="@Url.Action("StudentList","Report")">Cancel</a>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Bank Data</h5>
+
+                    <table class="table datatable">
+                        <thead>
+                            <tr>                               
+                                <th scope="col">Bank Name</th>
+                                <th scope="col">AccountNo</th>
+                                <th scope="col">IFSC Code</th>
+                                <th scope="col">Document</th>                             
+                            </tr>
+                        </thead>
+                        <tbody>                           
+                            <tr>
+                                <td>@Model.BankName</td>
+                                <td>@Model.ACCOUNTNO</td>
+                                <td>@Model.IFSCCODE</td>
+                                <td><a target="_blank" href="@Model.BANKDOCUMENT">View</a></td>
+                            </tr>                          
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+

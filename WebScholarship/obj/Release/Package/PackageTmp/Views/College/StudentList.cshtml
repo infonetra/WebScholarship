@@ -1,0 +1,121 @@
+﻿@model IEnumerable<WebScholarship.Student>
+@{
+    ViewBag.Title = "StudentList";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int i = 0;
+}
+
+<div class="pagetitle">
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Masters</a></li>
+            <li class="breadcrumb-item active">Student</li>
+        </ol>
+    </nav>
+</div>
+<section class="section renderb">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    @*<h5 class="card-title">Filter</h5>*@
+                    @using (Html.BeginForm("StudentList", "College", FormMethod.Post, new { enctype = "multipart/form-data", @class = "row g-3 needs-validation", @novalidate = "novalidate" }))
+                    {
+                        <div class="col-md-3">
+                            <label for="validationDefault05" class="form-label">From Date</label>
+                            <input type="date" id="sDate" name="sDate" max="9999-12-31" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault06" class="form-label">To Date</label>
+                            <input type="date" id="eDate" name="eDate" max="9999-12-31" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault06" class="form-label">Status</label>
+                            @Html.DropDownList("StatusID", new List<SelectListItem>
+                     {
+                       new SelectListItem{Text="All",Value="2",Selected=true},
+                       new SelectListItem{Text="Approve",Value="1"},
+                       new SelectListItem{Text="Reject",Value="0"},
+                     }, new { @class = "form-select", @required = "required" })
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault07" class="form-label" style="color:#fff;">-</label>
+                            <input type="submit" style="width:100%;" class="btn btn-success" value="Apply" />
+                        </div>
+                    }
+                    </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card recent-sales overflow-auto">
+                <div class="filter" style="right:23px;">
+                    @*<button type="button" class="btn btn-primary"><i class="bi bi-star me-1"></i> With Text</button>*@
+                    <a class="btn btn-primary" href="@Url.Action("Registration", "College")"><i class="bi bi-person-plus"></i>Add Student</a>
+                    <a class="btn btn-danger" href="@Url.Action("Dashboard","College")">Cancel</a>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Student Master</h5>
+
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th scope="col">S.No</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Mobile</th>
+                                <th scope="col">College</th>
+                                @*<th scope="col">State</th>
+        <th scope="col">District</th>
+        <th scope="col">City</th>*@
+                                <th scope="col">Approve</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                i = i + 1;
+                                <tr>
+                                    <th scope="row"><a href="#">@i</a></th>
+                                    <td>@item.Name</td>
+                                    <td>@item.Email</td>
+                                    <td>@item.Mobile</td>
+                                    <td>@item.MST_Collage.CollageName</td>
+                                    @*<td>@item.MST_State.State_Name</td>
+        <td>@item.MST_District.District_Name</td>
+        <td>@item.MST_City.City_Name</td>*@
+                                    <td><span class="badge bg-@(item.IsApprove==true?"success":"danger")">@(item.IsApprove==true? "Yes" : "No")</span></td>
+                                    <td><span class="badge bg-@(item.IsActive==true?"success":"danger")">@(item.IsActive==true? "Active" : "De-Active")</span></td>
+                                    <td>
+                                        <div class="filter">
+                                            <a class="icon" href="#" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-three-dots"></i></a>
+                                            <ul class="dropdown-menu" style="">
+                                                @if (item.IsApprove == false)
+                                                {
+                                                    <li><a class="dropdown-item" href="@Url.Action("Reg", "College", new {id=@item.ID})">Edit</a></li>
+                                                }
+                                                <li><a class="dropdown-item" href="@Url.Action("EditRegistration", "College", new {id=@item.ID})">Edit</a></li>
+                                                <li><a class="dropdown-item" href="@Url.Action("Eduction", "College", new {id=@item.ID})">Eduction</a></li>
+                                                <li><a class="dropdown-item" href="@Url.Action("FamilyList", "College", new {id=@item.ID})">Family</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_Alerts")
+
+
+

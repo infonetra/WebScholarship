@@ -1,0 +1,340 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int i = 0;
+}
+
+<section class="section dashboard">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    @*<h5 class="card-title">Filter</h5>*@
+                    <form class="row g-3 mt-2">
+                        <div class="col-md-3">
+                            <label for="validationDefault05" class="form-label">College</label>
+                            @Html.DropDownList("collegeF", ViewBag.collegelist as List<SelectListItem>, "Select", new { @class = "form-select" })
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault05" class="form-label">From Date</label>
+                            <input type="date" id="sDate" max="9999-12-31" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault06" class="form-label">To Date</label>
+                            <input type="date" id="eDate" max="9999-12-31" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault07" class="form-label" style="color:#fff;">-</label>
+                            <input type="button" onclick="filterData()" style="width:100%;" class="btn btn-success" value="Apply" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+
+
+            <!-- Website Traffic -->
+            <div class="card">
+
+                <div class="card-body pb-0">
+                    <h5 class="card-title">Summary Data</h5>
+
+                    <div id="trafficChart" style="min-height: 400px;" class="echart"></div>
+
+
+
+                </div>
+            </div><!-- End Website Traffic -->
+            <!-- News & Updates Traffic -->
+
+        </div><!-- End Right side columns -->
+        <!-- Left side columns -->
+        <div class="col-lg-8">
+            <div class="row">
+
+                <!-- Sales Card -->
+                <div class="col-xxl-6 col-md-6">
+                    <div class="card info-card sales-card">
+
+
+                        <div class="card-body">
+                            <h5 class="card-title">Approved Application</h5>
+
+                            <div class="d-flex align-items-center">
+                                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <div class="ps-3">
+                                    <h6>@ViewBag.approve</h6>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div><!-- End Sales Card -->
+                <!-- Revenue Card -->
+                <div class="col-xxl-6 col-md-6">
+                    <div class="card info-card customers-card">
+
+
+                        <div class="card-body">
+                            <h5 class="card-title">Rejected Application</h5>
+
+                            <div class="d-flex align-items-center">
+                                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-clipboard2-x"></i>
+                                </div>
+                                <div class="ps-3">
+                                    <h6>@ViewBag.reject</h6>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div><!-- End Revenue Card -->
+                <!-- Customers Card -->
+                <div class="col-xxl-12 col-xl-12">
+
+                    <div class="card info-card revenue-card">
+
+
+                        <div class="card-body">
+                            <h5 class="card-title">Amount pay</h5>
+
+                            <div class="d-flex align-items-center">
+                                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-currency-rupee"></i>
+                                </div>
+                                <div class="ps-3">
+                                    <h6>@ViewBag.transferamount</h6>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div><!-- End Customers Card -->
+                <!-- Recent Sales -->
+                <div class="col-12">
+                    <div class="card recent-sales overflow-auto">
+
+
+                        <div class="card-body">
+                            <h5 class="card-title">Recent Enroll Student</h5>
+
+                            <table class="table table-borderless datatable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">College</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Mobile No</th>
+                                        <th scope="col">Approve</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in ViewBag.topfive)
+                                    {
+                                        i = i + 1;
+                                        <tr>
+                                            <td><a href="#" class="text-primary">@item.MST_Collage.CollageName</a></td>
+                                            <td><a href="#" class="text-primary">@item.Name</a></td>
+                                            <td><a href="#" class="text-primary">@item.Mobile</a></td>
+                                            <td><span class="badge bg-@(item.IsApprove==true?"success":"danger")">@(item.IsApprove==true? "Yes" : "No")</span></td>
+                                        </tr>
+
+                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div><!-- End Recent Sales -->
+                <!-- Top Selling -->
+
+            </div>
+        </div><!-- End Left side columns -->
+        <!-- Right side columns -->
+
+
+    </div>
+</section>
+
+<script>
+                        document.addEventListener("DOMContentLoaded", () => {
+                            echarts.init(document.querySelector("#trafficChart")).setOption({
+                                tooltip: {
+                                    trigger: 'item'
+                                },
+                                legend: {
+                                    top: '5%',
+                                    left: 'center'
+                                },
+                                series: [{
+                                    name: 'Access From',
+                                    type: 'pie',
+                                    radius: ['40%', '70%'],
+                                    avoidLabelOverlap: false,
+                                    label: {
+                                        show: false,
+                                        position: 'center'
+                                    },
+                                    emphasis: {
+                                        label: {
+                                            show: true,
+                                            fontSize: '18',
+                                            fontWeight: 'bold'
+                                        }
+                                    },
+                                    labelLine: {
+                                        show: false
+                                    },
+                                    data: [{
+                                        value: @ViewBag.all,
+                                        name: 'Application'
+                                    },
+                                    {
+                                        value: @ViewBag.college,
+                                        name: 'College'
+                                    },
+                                    {
+                                        value: @ViewBag.inquery,
+                                        name: 'Inquery'
+                                    },
+                                    {
+                                        value: @ViewBag.pending,
+                                        name: 'Pending Application'
+                                    },
+                                    {
+                                        value: @ViewBag.benificiar,
+                                        name: 'Beneficiary Application'
+                                    }
+                                    ]
+                                }]
+                            });
+                        });
+</script>
+<script>
+    $(document).ready(function () {
+        filterData();
+    })
+
+    function filterData() {
+        $.loader.open('');
+        var collegeF = $('#collegeF').val();
+        var sDate = $('#sDate').val();
+        var eDate = $('#eDate').val();      
+      
+
+        if (sDate != '' && eDate == '') {
+            alert('Please Select End Date!')
+            $.loader.close(true);
+            return;
+        }
+
+        var formdata = new FormData();
+        formdata.append("collegeF", collegeF);
+        formdata.append("sDate", sDate);
+        formdata.append("eDate", eDate);     
+
+        $.ajax({
+            async: true,
+            type: "Post",
+            contentType: false,
+            data: formdata,
+            url: '/Dashboard/GetFilteredData/',
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                if (data.success) {
+
+                    debugger;
+                    /*$('#tdLocation').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResult?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=location'>${$('#Location option:selected').text()}</a>`);*/
+
+
+                    if ('@Session["userrole"].ToString()' == "1" || '@Session["userrole"].ToString()' == "5") {
+                        $('#tdJoining').html(`<a target='_blank'  href='/Dashboard/GetEmpByDashboardResult?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=joining'>${data.joining}</a>`);
+                    }
+                    else {
+                        $('#tdJoining').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResult?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=joining'>${data.joining}</a>`);
+                    }
+                    $('#tdPending').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResult?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=pending'>${data.pending}</a>`);
+                    $('#tdTransfer').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResultData?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=transfer'>${data.transfer}</a>`);
+                    $('#tdExit').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResultData?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=exit'>${data.exit}</a>`);
+                    if ('@Session["userrole"].ToString()' == "1" || '@Session["userrole"].ToString()' == "5") {
+                        $('#tdConfirmation').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResult?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=confirmation'>${data.confirmation}</a>`);
+                    }
+                    else {
+                        $('#tdConfirmation').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResultData?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=confirmation'>${data.confirmation}</a>`);
+                    }
+                    $('#tdRetirement').html(`<a target='_blank' href='/Dashboard/GetEmpByDashboardResultData?location=${Location}&sDate=${sDate}&eDate=${eDate}&DepId=${DepId}&type=retirement'>${data.retirement}</a>`);
+                    //$('#tdPositions').html(`<a target='_blank' href='javascript:void(0)'>${data.postions}</a>`);
+
+
+                    //document.addEventListener("DOMContentLoaded", () => {
+                    echarts.init(document.querySelector("#trafficChart")).setOption({
+                        tooltip: {
+                            trigger: 'item'
+                        },
+                        legend: {
+                            top: '5%',
+                            left: 'center'
+                        },
+                        series: [{
+                            name: 'Access From',
+                            type: 'pie',
+                            radius: ['40%', '70%'],
+                            avoidLabelOverlap: false,
+                            label: {
+                                show: false,
+                                position: 'center'
+                            },
+                            emphasis: {
+                                label: {
+                                    show: true,
+                                    fontSize: '18',
+                                    fontWeight: 'bold'
+                                }
+                            },
+                            labelLine: {
+                                show: false
+                            },
+                            data: [{
+                                value: data.joining,
+                                name: 'Joining'
+                            },
+                            {
+                                value: data.pending,
+                                name: 'Pending Approval'
+                            },
+                            {
+                                value: data.transfer,
+                                name: 'Transfer'
+                            },
+                            {
+                                value: data.exit,
+                                name: 'Exit'
+                            },
+                            {
+                                value: data.confirmation,
+                                name: 'Confirmation'
+                            },
+                            {
+                                value: data.retirement,
+                                name: 'Retirement'
+                            }
+                            ]
+                        }]
+                    });
+                    //});
+                } else {
+                    alert('Something went wrong, please try again later!');
+                }
+                $.loader.close(true);
+            }
+        })
+    }
+</script>
